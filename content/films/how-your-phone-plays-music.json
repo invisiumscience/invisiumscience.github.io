@@ -1,0 +1,295 @@
+{
+  "slug": "how-your-phone-plays-music",
+  "title": "How Your Phone Plays Music",
+  "youtube_id": "rypygsbqKsU",
+  "published": "2026-12-01",
+  "duration_s": 647,
+  "subject": "electronics",
+  "headline": "A song is a list of numbers. Getting it back into the air is one of the great quiet feats of engineering.",
+  "premise": "Every song you play on your phone can be broken down into a collection of numbers. So how does your phone turn those numbers back into the music you hear?",
+  "summary": "From sound waves and digital audio to compression and the tiny loudspeaker inside your phone, the film follows a song from a studio microphone all the way to the hair cells in your inner ear.",
+  "description": [
+    "Every song you have ever played on your phone can be broken down into a collection of numbers. This film follows one of them on the whole journey: from a squeeze of air in a recording studio, through a microphone and a converter that measures it tens of thousands of times a second, into compressed data streamed across the internet, and back out through a converter, an amplifier and a speaker smaller than a fingernail.",
+    "Then it keeps going, into the ear, where three tiny bones, a coiled tube of fluid and thousands of hair cells finish the job. At the faintest sounds you can hear, the hair-cell bundles move about the width of a single atom."
+  ],
+  "chapters": [
+    {
+      "t": 0,
+      "title": "Opening"
+    },
+    {
+      "t": 25,
+      "title": "A shiver in the air"
+    },
+    {
+      "t": 105,
+      "title": "Music becomes numbers"
+    },
+    {
+      "t": 187,
+      "title": "Throwing most of it away"
+    },
+    {
+      "t": 275,
+      "title": "The journey"
+    },
+    {
+      "t": 328,
+      "title": "Numbers back into voltage"
+    },
+    {
+      "t": 406,
+      "title": "Inside a phone loudspeaker"
+    },
+    {
+      "t": 458,
+      "title": "Cutting the cord"
+    },
+    {
+      "t": 500,
+      "title": "The last part of the process: you"
+    },
+    {
+      "t": 618,
+      "title": "Close"
+    }
+  ],
+  "discoveries": [
+    {
+      "figure": "~343",
+      "unit": "metres per second in still air at about 20 °C",
+      "title": "Sound is a travelling squeeze, not travelling air",
+      "text": "In still, dry air at about 20 °C, sound travels at about 343 m/s, but each small pocket of air only moves back and forth around its place. For a locally plane travelling 1 kHz tone at 60 dB SPL, that motion is about 8 nm RMS; at the same SPL, lower frequencies move it further."
+    },
+    {
+      "figure": "44,100",
+      "unit": "measurements per second",
+      "title": "Music becomes numbers",
+      "text": "To capture everything up to about 20 kHz, the converter must sample at more than twice that rate. CD audio uses 44,100 samples a second; phones and video commonly use 48,000."
+    },
+    {
+      "figure": "≈ 1/5.5",
+      "unit": "of the CD data rate, at 256 kbit/s",
+      "title": "Most of the data is thrown away",
+      "text": "Uncompressed CD audio runs at 1,411 kbit/s. 256 ÷ 1,411.2 ≈ 18%: a 256 kbit/s stream carries about a fifth of the data, discarding detail a psychoacoustic model judges you are unlikely to hear. That is a size comparison; whether anyone can hear a difference depends on the encoder, the music, the listener and the playback."
+    },
+    {
+      "figure": "384,000",
+      "unit": "switching cycles per second (TI TAS2563, one fixed-frequency mode)",
+      "title": "The amplifier is a very fast switch",
+      "text": "Many phones drive their built-in speaker with a class-D amplifier. TI's TAS2563, for example, can use 384,000 switching cycles per second with 48 kHz audio. The coil and diaphragm respond mainly to the audio-frequency part of that drive."
+    },
+    {
+      "figure": "≈ 0.87",
+      "unit": "milliseconds to cross 30 cm (0.30 m ÷ 343 m/s)",
+      "title": "The last journey is the shortest",
+      "text": "From the phone speaker to an ear 30 cm away at about 20 °C, the calculated flight time is 0.30 m ÷ 343 m/s ≈ 0.000875 s. With earbuds, playback delay comes mainly from processing and buffering in the phone and earbuds, and varies with the codec, devices and buffer sizes."
+    },
+    {
+      "figure": "≈ 0.3",
+      "unit": "nanometres near the threshold of hearing (textbook estimate)",
+      "title": "Hearing works at atomic scale",
+      "text": "Near the threshold of hearing, Purves and colleagues estimate hair-bundle motion in the cochlea at about 0.3 nm, roughly the diameter of a gold atom (a textbook estimate; frequency, place in the cochlea and level all matter). Loud sound can temporarily dull hearing. When it destroys cochlear hair cells in adult humans, those cells do not naturally grow back."
+    }
+  ],
+  "illustrations": [
+    {
+      "image": "films/how-your-phone-plays-music/air",
+      "alt": "Air drawn as rows of beads with a compressed band passing through.",
+      "label": "A shiver in the air",
+      "caption": "Air drawn as beads. The coherent motion is enlarged and slowed for visibility."
+    },
+    {
+      "image": "films/how-your-phone-plays-music/microphone",
+      "alt": "A studio condenser microphone capsule under a dark dome.",
+      "label": "The microphone",
+      "caption": "One generic studio microphone stands in for a whole recording session."
+    },
+    {
+      "image": "films/how-your-phone-plays-music/aliasing",
+      "alt": "A fast glowing wave and a slower false wave produced by sampling too slowly.",
+      "label": "Aliasing",
+      "caption": "Sample too slowly and a high note masquerades as a false, lower one. Converters filter first to prevent it."
+    },
+    {
+      "image": "films/how-your-phone-plays-music/compression",
+      "alt": "A field of translucent columns forming a frequency landscape.",
+      "label": "Perceptual compression",
+      "caption": "A metaphor for perceptual coding, based on one transform-coding example. Many music encoders work block by block on many frequency bands; other approaches exist."
+    },
+    {
+      "image": "films/how-your-phone-plays-music/journey",
+      "alt": "A glowing data path crossing a grid toward a phone.",
+      "label": "The journey",
+      "caption": "One path from a server to a phone. Real packets cross many routers and can arrive out of order."
+    },
+    {
+      "image": "films/how-your-phone-plays-music/dac",
+      "alt": "A smooth curve rebuilt from evenly spaced sample points.",
+      "label": "Numbers back into voltage",
+      "caption": "Reconstruction shown in principle. Many audio converters use delta-sigma modulation and digital filters; other designs exist."
+    },
+    {
+      "image": "films/how-your-phone-plays-music/speaker",
+      "alt": "A cut-away rectangular micro-speaker module glowing amber.",
+      "label": "Inside a phone loudspeaker",
+      "caption": "A generic micro-speaker, cut away. Diaphragm excursion is exaggerated many times over."
+    },
+    {
+      "image": "films/how-your-phone-plays-music/cochlea",
+      "alt": "A translucent coiled cochlea with its spiral chambers visible.",
+      "label": "The cochlea",
+      "caption": "Stylised anatomy: about two and a half turns of fluid-filled tube."
+    },
+    {
+      "image": "films/how-your-phone-plays-music/hair-cells",
+      "alt": "Rows of hair cells with bundles of stereocilia.",
+      "label": "Hair cells",
+      "caption": "Stereocilia enlarged for visibility."
+    }
+  ],
+  "simplifications": [
+    "Time and scale are illustrative: the animation slows the sound wave, sampling clock, amplifier and radio by different amounts so their cycles can be seen, and enlarges air, diaphragm and hair-bundle motion independently.",
+    "The stems and steps illustrate sampling and quantisation. Many audio converters use delta-sigma modulation, oversampling and filtering; other converter designs exist.",
+    "Bit depth is drawn with coarse visible steps; real 16-bit audio has 65,536 levels.",
+    "Hardware is generic: one studio microphone, one audio chip, one speaker module. Real phones differ in where the converter, amplifier and signal processor live.",
+    "The opening and closing scenes feature an invented person, created as computer-generated stills; no real person is depicted."
+  ],
+  "sources": [
+    {
+      "group": "Sound and hearing",
+      "items": [
+        {
+          "title": "Sound and hearing (speed of sound, threshold, ear sensitivity)",
+          "publisher": "HyperPhysics, Georgia State University",
+          "url": "http://hyperphysics.gsu.edu/hbase/Sound/earsens.html"
+        },
+        {
+          "title": "Threshold of Hearing",
+          "publisher": "Handbook for Acoustic Ecology, Simon Fraser University",
+          "url": "https://www.sfu.ca/sonic-studio-webdav/cmns/Handbook5/handbook/Threshold_of_Hearing.html"
+        },
+        {
+          "title": "Neuroscience, 2nd ed.: The Hair Cells and Mechanoelectrical Transduction (Purves et al.)",
+          "publisher": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK10867/"
+        },
+        {
+          "title": "Auditory System: Structure and Function (chapter 12)",
+          "publisher": "Neuroscience Online, UTHealth",
+          "url": "https://nba.uth.tmc.edu/neuroscience/s2/chapter12.html"
+        },
+        {
+          "title": "Ear: Organ of Corti",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science/ear/Organ-of-Corti"
+        },
+        {
+          "title": "The Nobel Prize in Physiology or Medicine 1961 (Georg von Békésy)",
+          "publisher": "NobelPrize.org",
+          "url": "https://www.nobelprize.org/prizes/medicine/1961/summary/"
+        },
+        {
+          "title": "Safe listening devices and systems: a WHO-ITU standard",
+          "publisher": "World Health Organization",
+          "url": "https://www.who.int/publications/i/item/9789241515276"
+        }
+      ]
+    },
+    {
+      "group": "Converters, amplifiers and speakers",
+      "items": [
+        {
+          "title": "MT-001: Taking the Mystery out of the Infamous Formula, \"SNR = 6.02N + 1.76dB\"",
+          "publisher": "Analog Devices",
+          "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf"
+        },
+        {
+          "title": "MT-002: What the Nyquist Criterion Means to Your Sampled Data System Design",
+          "publisher": "Analog Devices",
+          "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-002.pdf"
+        },
+        {
+          "title": "TAS2563 digital-input class-D smart amplifier",
+          "publisher": "Texas Instruments",
+          "url": "https://www.ti.com/product/TAS2563"
+        },
+        {
+          "title": "Magnetic force on a current-carrying wire",
+          "publisher": "HyperPhysics, Georgia State University",
+          "url": "http://hyperphysics.gsu.edu/hbase/magnetic/magfor.html"
+        },
+        {
+          "title": "Tutorial for MEMS microphones (AN4426): digital microphone architectures and interfaces",
+          "publisher": "STMicroelectronics",
+          "url": "https://www.st.com/resource/en/application_note/an4426-tutorial-for-mems-microphones-stmicroelectronics.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Compression, streaming and Bluetooth",
+      "items": [
+        {
+          "title": "RFC 6716: Definition of the Opus Audio Codec",
+          "publisher": "IETF",
+          "url": "https://www.rfc-editor.org/rfc/rfc6716"
+        },
+        {
+          "title": "Audio quality",
+          "publisher": "Spotify Support",
+          "url": "https://support.spotify.com/us/article/audio-quality/"
+        },
+        {
+          "title": "Change your audio quality settings",
+          "publisher": "YouTube Music Help",
+          "url": "https://support.google.com/youtubemusic/answer/9076559"
+        },
+        {
+          "title": "HLS Authoring Specification for Apple Devices",
+          "publisher": "Apple Developer",
+          "url": "https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices"
+        },
+        {
+          "title": "Sample rate conversion",
+          "publisher": "Android Open Source Project",
+          "url": "https://source.android.com/docs/core/audio/src"
+        },
+        {
+          "title": "LDAC",
+          "publisher": "Sony",
+          "url": "https://www.sony.co.jp/en/Products/LDAC/"
+        },
+        {
+          "title": "A Technical Overview of LC3",
+          "publisher": "Bluetooth SIG",
+          "url": "https://www.bluetooth.com/blog/a-technical-overview-of-lc3/"
+        }
+      ]
+    }
+  ],
+  "credits": [
+    "Written, researched and produced by Invisium.",
+    "Engineering visualisations: procedural 3D scenes built for this film.",
+    "Opening and closing music: Chopin, Nocturne in E-flat major, Op. 9 No. 2 (composition in the public domain; recording by Membeth via Wikimedia Commons, CC0 1.0).",
+    "“The Complex”, “Floating Cities” and “Lightless Dawn” by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpts, edited.",
+  "“Sci-Fi Score” by Arulo, Mixkit Stock Music Free License (no attribution required; credited anyway).",
+    "Listening demonstrations synthesised for this film."
+  ],
+  "disclosure": "The person in the opening and closing scenes is computer-generated. The mechanism shots are 3D illustrations of generic components.",
+  "thumbnail": "films/how-your-phone-plays-music/thumbnail",
+  "thumbnail_alt": "Thumbnail: the bottom edge of a smartphone with glowing sound waves flowing from its speaker grille, and the words “An engineering masterpiece”.",
+  "card_image": "films/how-your-phone-plays-music/speaker",
+  "card_image_alt": "A cut-away micro-speaker module glowing amber.",
+  "feature_image": "films/how-your-phone-plays-music/hair-cells",
+  "feature_image_alt": "Rows of inner-ear hair cells topped by bundles of stereocilia, rendered in warm light.",
+  "og_image": "films/how-your-phone-plays-music/hair-cells-og.jpg",
+  "related_articles": [
+    "sound-is-a-pressure-wave",
+    "sampling-and-quantisation",
+    "perceptual-audio-compression",
+    "class-d-amplifiers",
+    "the-micro-speaker",
+    "how-the-ear-hears",
+    "bluetooth-audio"
+  ]
+}

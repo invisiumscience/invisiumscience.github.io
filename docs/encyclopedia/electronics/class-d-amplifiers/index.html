@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class-D amplifiers: music from a very fast switch · Invisium</title>
+<meta name="description" content="Many phones drive their built-in speaker with a class-D amplifier, which does not smoothly track the music. It switches its output hundreds of thousands of times a second and lets the speaker respond to the average.">
+<link rel="canonical" href="https://invisiumscience.github.io/encyclopedia/electronics/class-d-amplifiers/">
+<meta name="theme-color" content="#07080B">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Invisium">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Class-D amplifiers: music from a very fast switch">
+<meta property="og:description" content="Many phones drive their built-in speaker with a class-D amplifier, which does not smoothly track the music. It switches its output hundreds of thousands of times a second and lets the speaker respond to the average.">
+<meta property="og:url" content="https://invisiumscience.github.io/encyclopedia/electronics/class-d-amplifiers/">
+<meta property="og:image" content="https://invisiumscience.github.io/static/img/films/how-your-phone-plays-music/speaker-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../static/img/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../static/img/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../../static/img/brand/apple-touch-icon.png">
+<link rel="preload" href="../../../static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../static/fonts/sora-latin-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../../static/css/site.css?v=fe7dbb2692">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Class-D amplifiers: music from a very fast switch", "description": "Many phones drive their built-in speaker with a class-D amplifier, which does not smoothly track the music. It switches its output hundreds of thousands of times a second and lets the speaker respond to the average.", "dateModified": "2026-12-10", "datePublished": "2026-12-10", "wordCount": 483, "author": {"@type": "Organization", "name": "Invisium", "url": "https://invisiumscience.github.io/"}, "publisher": {"@type": "Organization", "name": "Invisium", "logo": {"@type": "ImageObject", "url": "https://invisiumscience.github.io/static/img/brand/logo-512.png"}}, "mainEntityOfPage": "https://invisiumscience.github.io/encyclopedia/electronics/class-d-amplifiers/", "articleSection": "Electronics", "image": "https://invisiumscience.github.io/static/img/films/how-your-phone-plays-music/amplifier-1600.webp"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://invisiumscience.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Encyclopedia", "item": "https://invisiumscience.github.io/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "Electronics", "item": "https://invisiumscience.github.io/encyclopedia/electronics/"}, {"@type": "ListItem", "position": 4, "name": "Class-D amplifiers: music from a very fast switch", "item": "https://invisiumscience.github.io/encyclopedia/electronics/class-d-amplifiers/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../../" aria-label="Invisium home"><img class="brand-mark" src="../../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="../../../documentaries/">Documentaries</a><a href="../../../encyclopedia/" aria-current="page">Encyclopedia</a><a href="../../../interactive/">Interactive</a><a href="../../../standards/">Standards</a><a href="../../../about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">Home</a><span>/</span><a href="../../../encyclopedia/">Encyclopedia</a><span>/</span><a href="../../../encyclopedia/electronics/">Electronics</a><span>/</span>Class-D amplifiers: music from a very fast switch</nav><h1>Class-D amplifiers: music from a very fast switch</h1><p class="lede">Many phones drive their built-in speaker with a class-D amplifier, which does not smoothly track the music. It switches its output hundreds of thousands of times a second and lets the speaker respond to the average.</p>
+<div class="meta-row" style="margin-top:18px"><span><b>Electronics</b></span><span>Updated 10 December 2026</span><span>3 min read</span></div></div></section>
+<section class="block" style="padding-top:48px"><div class="wrap"><figure class="article-hero reveal"><img src="../../../static/img/films/how-your-phone-plays-music/amplifier-1600.webp" srcset="../../../static/img/films/how-your-phone-plays-music/amplifier-800.webp 800w, ../../../static/img/films/how-your-phone-plays-music/amplifier-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" width="1600" height="900" alt="A glowing amber waveform leading towards a speaker cone in the dark." fetchpriority="high"><figcaption>From How Your Phone Plays Music. Illustrative: switching is slowed for visibility.</figcaption></figure>
+<div class="article-layout" style="margin-top:48px"><article class="prose"><p>A phone's speaker needs an amplifier that draws power from the battery without wasting it as heat in a sealed glass-and-metal slab. Some speaker amplifiers take an analogue input, while others accept digital audio directly. Many phones solve this for their built-in speaker with a <strong>class-D</strong> amplifier.</p>
+
+<h2>Why not just amplify smoothly?</h2>
+<p>Traditional linear amplifiers (class A, B and AB) make their output transistors behave like smoothly adjustable valves. That is simple and clean, but a transistor that is half-open, with both current flowing through it and voltage across it, turns a large share of the energy into heat. Class-AB amplifiers typically manage around half to two-thirds efficiency at high output.</p>
+
+<h2>The switching trick</h2>
+<p>A class-D amplifier's transistors spend most of each cycle fully on (current flows, almost no voltage across them) or fully off (voltage across them, no current), and in both states very little power is lost. The output therefore flips rapidly between high and low. In a bridged pulse-width-modulation (PWM) amplifier such as the LM48312, the music is encoded in <em>how long</em> each output stays high in each tiny cycle. A positive audio swing lengthens the pulses on one output and shortens them on the other; a negative swing reverses the pattern. The difference between the two outputs drives the speaker.</p>
+<p>The switching is fast. Classic phone class-D chips switch at around 300 kHz, and modern designs reach the low megahertz, far above anything audible. Efficiencies above 80 per cent are typical at useful output levels.</p>
+
+<h2>Letting the speaker do the smoothing</h2>
+<p>Why does the speaker not simply click in time with the switching? Two reasons. Its voice coil is an inductor, which resists rapid changes in current, and its moving parts have mass, so they cannot reverse hundreds of thousands of times a second. The speaker effectively responds only to the <em>average</em> of the pulses, which follows the music. Many phone amplifiers are therefore <strong>filterless</strong>: they rely on the speaker itself instead of a separate smoothing filter.</p>
+
+<h2>Smart amplifiers</h2>
+<p>Phone speakers are tiny and easily damaged, yet people want them loud. Some phone speaker amplifiers are <strong>smart amplifiers</strong>: they estimate the coil's temperature and how far the diaphragm is moving from the voltage and current at the speaker, and limit the drive just enough to stay safe. Texas Instruments' TAS2563 is one example. It accepts digital audio directly and runs an internal boost converter; in its January 2024 datasheet, TI's headline figure is 5 watts into 8 ohms from a 3.6-volt supply at 1% THD+N, and a detailed table gives 5 W at 0.03% THD+N with the internal boost, a 1 kHz tone and an 8-ohm plus 33 µH load. Average power while playing music depends on the programme and the volume.</p>
+<p>Because chips like this accept digital audio, the digital-to-analogue conversion and the amplifier often share one package. Phones differ in exactly where these functions live.</p>
+
+<h2 id="sources">Sources</h2><ul class="src-list"><li><a href="https://www.ti.com/product/TAS2563" rel="noopener">TAS2563 digital-input class-D smart amplifier with I/V sense</a> <span class="pub">· Texas Instruments</span></li><li><a href="https://ti.com/lit/gpn/LM48312" rel="noopener">LM48312 filterless class-D audio amplifier datasheet</a> <span class="pub">· Texas Instruments</span></li><li><a href="https://ti.com/lit/pdf/snaa034" rel="noopener">AN-1497: Filterless class D amplifiers (application note)</a> <span class="pub">· Texas Instruments</span></li><li><a href="https://www.cirrus.com/products/cs35l41/" rel="noopener">CS35L41/42 boosted class-D amplifiers with DSP</a> <span class="pub">· Cirrus Logic</span></li></ul>
+<p class="mono" style="margin-top:28px;font-size:.68rem">Found an error? <a href="../../../corrections/">Tell us</a>; we correct openly.</p></article>
+<aside class="aside"><a class="card" href="../../../documentaries/how-your-phone-plays-music/"><div class="media"><img src="../../../static/img/films/how-your-phone-plays-music/speaker-1600.webp" srcset="../../../static/img/films/how-your-phone-plays-music/speaker-800.webp 800w, ../../../static/img/films/how-your-phone-plays-music/speaker-1600.webp 1600w" sizes="300px" width="1600" height="900" alt="A cut-away micro-speaker module glowing amber." loading="lazy" decoding="async"></div>
+<div class="body"><span class="tag">From the documentary</span><h3>How Your Phone Plays Music</h3></div></a><div><span class="kicker">Related entries</span><ul class="src-list" style="margin-top:10px"><li><a href="../../../encyclopedia/electronics/the-micro-speaker/">The micro-speaker</a></li><li><a href="../../../encyclopedia/electronics/sampling-and-quantisation/">Sampling and quantisation: how sound becomes numbers</a></li></ul></div></aside></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="../../../" aria-label="Invisium home"><img class="brand-mark" src="../../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+      <p class="foot-sig">Making the invisible visible.</p>
+      <p style="font-size:.92rem;max-width:26em">An independent science and technology publication: documentaries, an encyclopedia and interactive demos about the hidden mechanisms of everyday life.</p>
+    </div>
+    <div><h4>Watch</h4><ul>
+      <li><a href="../../../documentaries/">Documentaries</a></li>
+      <li><a href="https://www.youtube.com/@invisium" rel="noopener">YouTube channel</a></li>
+      <li><a href="../../../interactive/">Interactive science</a></li></ul></div>
+    <div><h4>Encyclopedia</h4><ul><li><a href="../../../encyclopedia/physics/">Physics</a></li><li><a href="../../../encyclopedia/electronics/">Electronics</a></li><li><a href="../../../encyclopedia/computing/">Computing</a></li><li><a href="../../../encyclopedia/physiology/">Human physiology</a></li><li><a href="../../../encyclopedia/robotics/">Robotics</a></li><li><a href="../../../encyclopedia/energy/">Energy &amp; batteries</a></li><li><a href="../../../encyclopedia/">All subjects</a></li></ul></div>
+    <div><h4>Invisium</h4><ul>
+      <li><a href="../../../about/">Mission</a></li>
+      <li><a href="../../../method/">Research method</a></li>
+      <li><a href="../../../standards/">Editorial standards</a></li>
+      <li><a href="../../../corrections/">Corrections</a></li>
+      <li><a href="../../../sources/">Sources &amp; attribution</a></li>
+      <li><a href="../../../contact/">Contact</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>&copy; 2026 Invisium. Independent science &amp; technology publication.</span>
+  <span>Illustrations are labelled where they show a generic or simplified mechanism. <a href="../../../standards/">How we label</a>.</span></div>
+</div></footer>
+<script src="../../../static/js/site.js?v=fe7dbb2692" defer></script>
+
+</body>
+</html>

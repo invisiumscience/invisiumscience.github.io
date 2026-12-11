@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://invisiumscience.github.io/sitemap.xml

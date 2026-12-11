@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gears: trading speed for torque · Invisium</title>
+<meta name="description" content="A gear pair cannot create power. It can only exchange speed for torque. Change the number of teeth on the output gear and watch both readouts move in opposite directions.">
+<link rel="canonical" href="https://invisiumscience.github.io/interactive/gear-ratio/">
+<meta name="theme-color" content="#07080B">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Invisium">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gears: trading speed for torque">
+<meta property="og:description" content="A gear pair cannot create power. It can only exchange speed for torque. Change the number of teeth on the output gear and watch both readouts move in opposite directions.">
+<meta property="og:url" content="https://invisiumscience.github.io/interactive/gear-ratio/">
+<meta property="og:image" content="https://invisiumscience.github.io/static/img/films/how-your-phone-plays-music/speaker-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../static/img/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../static/img/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../static/img/brand/apple-touch-icon.png">
+<link rel="preload" href="../../static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../static/fonts/sora-latin-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../static/css/site.css?v=fe7dbb2692">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Gears: trading speed for torque", "description": "A gear pair cannot create power. It can only exchange speed for torque. Change the number of teeth on the output gear and watch both readouts move in opposite directions.", "learningResourceType": "Simulation", "isAccessibleForFree": true, "url": "https://invisiumscience.github.io/interactive/gear-ratio/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://invisiumscience.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Interactive", "item": "https://invisiumscience.github.io/interactive/"}, {"@type": "ListItem", "position": 3, "name": "Gears: trading speed for torque", "item": "https://invisiumscience.github.io/interactive/gear-ratio/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../" aria-label="Invisium home"><img class="brand-mark" src="../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="../../documentaries/">Documentaries</a><a href="../../encyclopedia/">Encyclopedia</a><a href="../../interactive/" aria-current="page">Interactive</a><a href="../../standards/">Standards</a><a href="../../about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="page-head" style="padding-bottom:28px"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../interactive/">Interactive</a><span>/</span>Gears: trading speed for torque</nav><h1>Gears: trading speed for torque</h1><p class="lede">A gear pair cannot create power. It can only exchange speed for torque. Change the number of teeth on the output gear and watch both readouts move in opposite directions.</p></div></section>
+<section class="block" style="padding-top:40px"><div class="wrap">
+<div class="demo-stage" id="stage" role="img" aria-label="Animated 3D view of a driver gear meshing with a driven gear whose tooth count you choose. The two external gears turn in opposite directions."><span class="demo-hud">Spur gear pair · drag to rotate the view</span><noscript><div class="fallback">This demo needs JavaScript and WebGL.</div></noscript></div><div class="controls"><div class="control"><label for="teeth">Driven gear teeth <output id="teeth-out">36</output></label><input type="range" id="teeth" min="12" max="60" step="2" value="36"></div><div class="control"><label for="rpm">Motor speed <output id="rpm-out">3,000 rpm</output></label><input type="range" id="rpm" min="500" max="6000" step="100" value="3000"></div><div class="control"><label>Animation</label><div class="seg"><button type="button" id="play" aria-pressed="true">Running</button></div></div></div><div class="readouts" aria-live="polite"><div class="readout"><div class="k">Gear ratio</div><div class="v gold" id="r-ratio">3.0 : 1</div></div><div class="readout"><div class="k">Output speed</div><div class="v" id="r-speed">1,000 rpm</div></div><div class="readout"><div class="k">Output torque</div><div class="v signal" id="r-torque">1.46 N·m</div></div><div class="readout"><div class="k">Power in → out</div><div class="v" id="r-power">157 → 152 W</div></div></div>
+<div class="two-col" style="margin-top:56px"><div class="prose"><h2>What you are looking at</h2><p>The small gold-rimmed gear is the driver, fixed at 12 teeth and turned by a motor delivering 0.5 newton-metres. The gear whose tooth count you control is the driven gear. Each passing driver tooth advances the driven gear by one tooth, so the gear with more teeth must turn fewer times. At 12 teeth on each gear, their speeds match.</p><p>The ratio is simply the tooth count of the driven gear divided by that of the driver. Output speed divides by that ratio, and output torque multiplies by it, less a small loss to friction in the mesh.</p><p class="eq">P = τ × ω &nbsp;→&nbsp; τ<sub>out</sub> ≈ τ<sub>in</sub> × ratio × efficiency</p><p>Power is torque times angular speed. At a fixed motor setting, more driven teeth give lower output speed and higher torque. Raising the motor speed instead increases output speed and power, while this model holds torque fixed. That trade is why many robot joints pair a fast electric motor with a reduction: motors are often most efficient spinning quickly, while a joint may need to move slowly with high torque. High reduction is one design choice; some joints use a smaller one so they yield easily to outside forces.</p></div>
+<div><div class="note"><p><strong>What this models.</strong> This model assumes 97% efficiency for one external spur-gear mesh, and holds input torque at 0.5 N·m at whatever motor speed you select. Real efficiency depends on load, speed and lubrication; a gearbox also has bearing and seal losses, efficiencies multiply across successive meshes, and available torque depends on the motor, drive and operating speed.</p></div><div class="cta-row"><a class="btn btn-line" href="../../encyclopedia/robotics/gear-ratios/">Read: Gear ratios: trading speed for torque <span class="arr" aria-hidden="true">&rarr;</span></a></div></div></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="../../" aria-label="Invisium home"><img class="brand-mark" src="../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+      <p class="foot-sig">Making the invisible visible.</p>
+      <p style="font-size:.92rem;max-width:26em">An independent science and technology publication: documentaries, an encyclopedia and interactive demos about the hidden mechanisms of everyday life.</p>
+    </div>
+    <div><h4>Watch</h4><ul>
+      <li><a href="../../documentaries/">Documentaries</a></li>
+      <li><a href="https://www.youtube.com/@invisium" rel="noopener">YouTube channel</a></li>
+      <li><a href="../../interactive/">Interactive science</a></li></ul></div>
+    <div><h4>Encyclopedia</h4><ul><li><a href="../../encyclopedia/physics/">Physics</a></li><li><a href="../../encyclopedia/electronics/">Electronics</a></li><li><a href="../../encyclopedia/computing/">Computing</a></li><li><a href="../../encyclopedia/physiology/">Human physiology</a></li><li><a href="../../encyclopedia/robotics/">Robotics</a></li><li><a href="../../encyclopedia/energy/">Energy &amp; batteries</a></li><li><a href="../../encyclopedia/">All subjects</a></li></ul></div>
+    <div><h4>Invisium</h4><ul>
+      <li><a href="../../about/">Mission</a></li>
+      <li><a href="../../method/">Research method</a></li>
+      <li><a href="../../standards/">Editorial standards</a></li>
+      <li><a href="../../corrections/">Corrections</a></li>
+      <li><a href="../../sources/">Sources &amp; attribution</a></li>
+      <li><a href="../../contact/">Contact</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>&copy; 2026 Invisium. Independent science &amp; technology publication.</span>
+  <span>Illustrations are labelled where they show a generic or simplified mechanism. <a href="../../standards/">How we label</a>.</span></div>
+</div></footer>
+<script src="../../static/js/site.js?v=fe7dbb2692" defer></script>
+<script type="importmap">{"imports":{"three":"../../static/vendor/three/three.module.js"}}</script><script type="module" src="../../static/js/demos/gears.js?v=fe7dbb2692"></script>
+</body>
+</html>

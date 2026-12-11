@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a robot keeps its balance · Invisium</title>
+<meta name="description" content="Standing still is an unstable act. A walking robot is a falling machine that keeps catching itself, guided by a few simple physical models and very fast feedback.">
+<link rel="canonical" href="https://invisiumscience.github.io/encyclopedia/robotics/how-robots-balance/">
+<meta name="theme-color" content="#07080B">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Invisium">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a robot keeps its balance">
+<meta property="og:description" content="Standing still is an unstable act. A walking robot is a falling machine that keeps catching itself, guided by a few simple physical models and very fast feedback.">
+<meta property="og:url" content="https://invisiumscience.github.io/encyclopedia/robotics/how-robots-balance/">
+<meta property="og:image" content="https://invisiumscience.github.io/static/img/films/how-your-phone-plays-music/speaker-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../static/img/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../static/img/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../../static/img/brand/apple-touch-icon.png">
+<link rel="preload" href="../../../static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../static/fonts/sora-latin-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../../static/css/site.css?v=fe7dbb2692">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How a robot keeps its balance", "description": "Standing still is an unstable act. A walking robot is a falling machine that keeps catching itself, guided by a few simple physical models and very fast feedback.", "dateModified": "2026-12-10", "datePublished": "2026-12-10", "wordCount": 648, "author": {"@type": "Organization", "name": "Invisium", "url": "https://invisiumscience.github.io/"}, "publisher": {"@type": "Organization", "name": "Invisium", "logo": {"@type": "ImageObject", "url": "https://invisiumscience.github.io/static/img/brand/logo-512.png"}}, "mainEntityOfPage": "https://invisiumscience.github.io/encyclopedia/robotics/how-robots-balance/", "articleSection": "Robotics"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://invisiumscience.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Encyclopedia", "item": "https://invisiumscience.github.io/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "Robotics", "item": "https://invisiumscience.github.io/encyclopedia/robotics/"}, {"@type": "ListItem", "position": 4, "name": "How a robot keeps its balance", "item": "https://invisiumscience.github.io/encyclopedia/robotics/how-robots-balance/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../../" aria-label="Invisium home"><img class="brand-mark" src="../../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="../../../documentaries/">Documentaries</a><a href="../../../encyclopedia/" aria-current="page">Encyclopedia</a><a href="../../../interactive/">Interactive</a><a href="../../../standards/">Standards</a><a href="../../../about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">Home</a><span>/</span><a href="../../../encyclopedia/">Encyclopedia</a><span>/</span><a href="../../../encyclopedia/robotics/">Robotics</a><span>/</span>How a robot keeps its balance</nav><h1>How a robot keeps its balance</h1><p class="lede">Standing still is an unstable act. A walking robot is a falling machine that keeps catching itself, guided by a few simple physical models and very fast feedback.</p>
+<div class="meta-row" style="margin-top:18px"><span><b>Robotics</b></span><span>Updated 10 December 2026</span><span>3 min read</span></div></div></section>
+<section class="block" style="padding-top:48px"><div class="wrap">
+<div class="article-layout" style="margin-top:48px"><article class="prose"><p>Balance a broom upright on your palm and you will find yourself constantly moving your hand to keep it there. That broom is the classic model of a standing robot, and of you. Both are <strong>inverted pendulums</strong>: a heavy mass balanced above a small point of support.</p>
+
+<h2>Unstable by nature</h2>
+<p>A hanging pendulum is stable: push it and it swings back. An inverted pendulum is the opposite. Its upright position is an <em>unstable equilibrium</em>: the slightest tilt produces a turning force that increases the tilt. Left alone it falls, and it falls faster the further it leans. It can stay up only through <strong>feedback</strong>: continuously sensing the lean and moving the support to correct it, just as your hand chases the broom. Control engineers use the cart-pole, a pendulum balanced on a moving cart, as a standard test problem for exactly this reason.</p>
+
+<h2>The support polygon</h2>
+<p>The ground pushes on a standing robot only where its feet touch it. On level ground, the combined pressure of those contact patches can act as if it came from anywhere inside the outline enclosing them, including the gap between the feet: the <strong>support polygon</strong>. Grip limits the sideways force. If a planned motion would need that combined push to come from a point outside the outline, the assumed contact cannot hold. The motion or the contact must change, for example by stepping, and a controller can make that change before a foot starts to roll onto its edge.</p>
+
+<h2>The zero-moment point</h2>
+<p>For a walking robot, gravity is not the only thing at work: accelerating the body's heavy parts creates inertial forces as well. In the late 1960s Miomir Vukobratović introduced the <strong>zero-moment point</strong> (ZMP), the point on the ground where the combined effect of gravity and inertia produces no tipping moment. For flat contacts on level ground, keeping the ZMP inside the support polygon satisfies one condition for not tipping. The feet also need enough grip, and each loaded foot must sustain its share of the contact forces. For decades, walking robots have planned their motion around this rule.</p>
+
+<h2>Walking as controlled falling</h2>
+<p>Modelling every joint of a humanoid in real time is hard, so engineers often simplify the whole robot to a single mass on a massless, telescoping leg, with the mass kept at a constant height as the leg changes length (in the level-ground version): the <strong>linear inverted pendulum model</strong>. Shuuji Kajita and Kazuo Tani described a planar version in 1991. In 2001 Kajita and colleagues published a 3D formulation for generating walking patterns. It turns the dynamics into equations simple enough to solve fast. A controller can then plan where the body's centre of mass should go, and where each foot should land, so that the ZMP stays safely inside the current support polygon as the robot shifts its weight from one to the other. In this picture, each step is a fall that the next footstep catches.</p>
+
+<h2>Recovering from a push</h2>
+<p>When a robot is shoved, it has three main options, much as a person does. It can shift the pressure under its feet (an ankle strategy), swing its upper body to absorb momentum (a hip strategy), or, if the push is too big, take a step to put a new foot under its falling centre of mass. The controller uses estimates of the body's tilt and motion from inertial sensors, and of the forces under the feet, to choose between them. How much time it has depends on the push, the robot and how quickly its actuators can respond.</p>
+
+<h2>Where it is heading</h2>
+<p>The ZMP and linear-pendulum models are still the textbook foundation, but many modern robots also use optimisation-based controllers that plan whole-body motion many times a second, and some increasingly use controllers trained in simulation. The underlying physics has not changed: a standing robot is still balancing a broom.</p>
+
+<h2 id="sources">Sources</h2><ul class="src-list"><li><a href="https://underactuated.mit.edu/acrobot.html" rel="noopener">Underactuated Robotics, ch. 3: Acrobots, Cart-Poles, and Quadrotors (R. Tedrake)</a> <span class="pub">· Massachusetts Institute of Technology</span></li><li><a href="https://doi.org/10.1142/S0219843604000083" rel="noopener">Zero-Moment Point — Thirty Five Years of Its Life (M. Vukobratović &amp; B. Borovac), International Journal of Humanoid Robotics 1(1), 157–173, 2004</a> <span class="pub">· World Scientific</span></li><li><a href="https://doi.org/10.9746/sicetr1965.27.177" rel="noopener">Study of Dynamic Walk Control of a Biped Robot on Rugged Terrain: Derivation and Application of the Linear Inverted Pendulum Mode (S. Kajita &amp; K. Tani), Transactions of SICE 27(2), 177–184, 1991</a> <span class="pub">· SICE / J-STAGE</span></li><li><a href="https://doi.org/10.1109/IROS.2001.973365" rel="noopener">The 3D Linear Inverted Pendulum Mode: A simple modeling for a biped walking pattern generation (S. Kajita et al.), Proc. IEEE/RSJ IROS 2001, 239–246</a> <span class="pub">· IEEE</span></li><li><a href="https://doi.org/10.1109/ROBOT.2003.1241826" rel="noopener">Biped walking pattern generation by using preview control of zero-moment point (S. Kajita et al.), Proc. IEEE ICRA 2003, 1620–1626</a> <span class="pub">· IEEE</span></li></ul>
+<p class="mono" style="margin-top:28px;font-size:.68rem">Found an error? <a href="../../../corrections/">Tell us</a>; we correct openly.</p></article>
+<aside class="aside"><div><span class="kicker">Related entries</span><ul class="src-list" style="margin-top:10px"><li><a href="../../../encyclopedia/robotics/gear-ratios/">Gear ratios: trading speed for torque</a></li></ul></div></aside></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="../../../" aria-label="Invisium home"><img class="brand-mark" src="../../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+      <p class="foot-sig">Making the invisible visible.</p>
+      <p style="font-size:.92rem;max-width:26em">An independent science and technology publication: documentaries, an encyclopedia and interactive demos about the hidden mechanisms of everyday life.</p>
+    </div>
+    <div><h4>Watch</h4><ul>
+      <li><a href="../../../documentaries/">Documentaries</a></li>
+      <li><a href="https://www.youtube.com/@invisium" rel="noopener">YouTube channel</a></li>
+      <li><a href="../../../interactive/">Interactive science</a></li></ul></div>
+    <div><h4>Encyclopedia</h4><ul><li><a href="../../../encyclopedia/physics/">Physics</a></li><li><a href="../../../encyclopedia/electronics/">Electronics</a></li><li><a href="../../../encyclopedia/computing/">Computing</a></li><li><a href="../../../encyclopedia/physiology/">Human physiology</a></li><li><a href="../../../encyclopedia/robotics/">Robotics</a></li><li><a href="../../../encyclopedia/energy/">Energy &amp; batteries</a></li><li><a href="../../../encyclopedia/">All subjects</a></li></ul></div>
+    <div><h4>Invisium</h4><ul>
+      <li><a href="../../../about/">Mission</a></li>
+      <li><a href="../../../method/">Research method</a></li>
+      <li><a href="../../../standards/">Editorial standards</a></li>
+      <li><a href="../../../corrections/">Corrections</a></li>
+      <li><a href="../../../sources/">Sources &amp; attribution</a></li>
+      <li><a href="../../../contact/">Contact</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>&copy; 2026 Invisium. Independent science &amp; technology publication.</span>
+  <span>Illustrations are labelled where they show a generic or simplified mechanism. <a href="../../../standards/">How we label</a>.</span></div>
+</div></footer>
+<script src="../../../static/js/site.js?v=fe7dbb2692" defer></script>
+
+</body>
+</html>

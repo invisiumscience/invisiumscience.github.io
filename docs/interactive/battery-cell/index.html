@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a lithium-ion cell · Invisium</title>
+<meta name="description" content="A lithium-ion battery stores energy by moving lithium ions from one electrode to the other. Switch between charging and discharging and watch where the ions and the electrons go.">
+<link rel="canonical" href="https://invisiumscience.github.io/interactive/battery-cell/">
+<meta name="theme-color" content="#07080B">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Invisium">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inside a lithium-ion cell">
+<meta property="og:description" content="A lithium-ion battery stores energy by moving lithium ions from one electrode to the other. Switch between charging and discharging and watch where the ions and the electrons go.">
+<meta property="og:url" content="https://invisiumscience.github.io/interactive/battery-cell/">
+<meta property="og:image" content="https://invisiumscience.github.io/static/img/films/how-your-phone-plays-music/speaker-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../static/img/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../static/img/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../static/img/brand/apple-touch-icon.png">
+<link rel="preload" href="../../static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../static/fonts/sora-latin-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../static/css/site.css?v=fe7dbb2692">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Inside a lithium-ion cell", "description": "A lithium-ion battery stores energy by moving lithium ions from one electrode to the other. Switch between charging and discharging and watch where the ions and the electrons go.", "learningResourceType": "Simulation", "isAccessibleForFree": true, "url": "https://invisiumscience.github.io/interactive/battery-cell/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://invisiumscience.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Interactive", "item": "https://invisiumscience.github.io/interactive/"}, {"@type": "ListItem", "position": 3, "name": "Inside a lithium-ion cell", "item": "https://invisiumscience.github.io/interactive/battery-cell/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../" aria-label="Invisium home"><img class="brand-mark" src="../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="../../documentaries/">Documentaries</a><a href="../../encyclopedia/">Encyclopedia</a><a href="../../interactive/" aria-current="page">Interactive</a><a href="../../standards/">Standards</a><a href="../../about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="page-head" style="padding-bottom:28px"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../interactive/">Interactive</a><span>/</span>Inside a lithium-ion cell</nav><h1>Inside a lithium-ion cell</h1><p class="lede">A lithium-ion battery stores energy by moving lithium ions from one electrode to the other. Switch between charging and discharging and watch where the ions and the electrons go.</p></div></section>
+<section class="block" style="padding-top:40px"><div class="wrap">
+<div class="demo-stage" id="stage" role="img" aria-label="Animated cross-section of a lithium-ion cell. Ions move through the electrolyte between a graphite anode and an oxide cathode while electrons travel through an external circuit."><span class="demo-hud">Schematic cross-section · not to scale</span><noscript><div class="fallback">This demo needs JavaScript and WebGL.</div></noscript></div><div class="controls"><div class="control"><label>Mode</label><div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="discharge" aria-pressed="true">Discharge</button><button type="button" data-mode="charge" aria-pressed="false">Charge</button></div></div><div class="control"><label for="rate">Current <output id="rate-out">Gentle</output></label><input type="range" id="rate" min="1" max="5" step="1" value="2"></div><div class="control"><label>Animation</label><div class="seg"><button type="button" id="play" aria-pressed="true">Running</button></div></div></div><div class="readouts" aria-live="polite"><div class="readout"><div class="k">Model charge · % of ions settled in graphite</div><div class="v gold" id="r-soc">80%</div></div><div class="readout"><div class="k">Li⁺ ions in the anode</div><div class="v signal" id="r-anode">—</div></div><div class="readout"><div class="k">Li⁺ ions in the cathode</div><div class="v" id="r-cathode">—</div></div><div class="readout"><div class="k">Li⁺ ions crossing</div><div class="v" id="r-crossing">—</div></div><div class="readout"><div class="k">Electrons flow</div><div class="v" id="r-flow">anode → load → cathode</div></div></div><p class="mono" id="rate-note" style="margin-top:16px;min-height:1.6em"></p>
+<div class="two-col" style="margin-top:56px"><div class="prose"><h2>What you are looking at</h2><p>On the left is the anode: layers of graphite, a form of carbon whose sheets can hold lithium between them. On the right is the cathode: a layered metal oxide. Between them sits a porous plastic separator soaked in electrolyte, a liquid that lets lithium ions through but not electrons.</p><p><strong>Discharging</strong>, lithium ions leave the graphite, cross the electrolyte and slot into the oxide. Each ion leaves an electron behind, and because the separator blocks electrons, they must travel through the external circuit, powering whatever is connected.</p><p><strong>Charging</strong> reverses both journeys. The charger pushes electrons back into the anode and pulls ions back into the graphite layers, storing energy in that less comfortable arrangement.</p><p>During charging, a high current can cause lithium metal to form on the graphite surface, an effect called lithium plating. The risk rises when the cell is cold or nearly full and varies with cell design. The high-current warning in this demo illustrates that risk; its slider position is not a measured plating threshold. It is one reason fast charging is carefully controlled.</p></div>
+<div><div class="note"><p><strong>What this models.</strong> A schematic cross-section, not a scale model. A real cell&#x27;s electrodes are coated films a fraction of a millimetre thick, rolled or stacked many times, and the ions move far more slowly than shown. The number of ions drawn is symbolic.</p></div><div class="cta-row"><a class="btn btn-line" href="../../encyclopedia/energy/inside-a-lithium-ion-cell/">Read: Inside a lithium-ion cell <span class="arr" aria-hidden="true">&rarr;</span></a></div></div></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="../../" aria-label="Invisium home"><img class="brand-mark" src="../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+      <p class="foot-sig">Making the invisible visible.</p>
+      <p style="font-size:.92rem;max-width:26em">An independent science and technology publication: documentaries, an encyclopedia and interactive demos about the hidden mechanisms of everyday life.</p>
+    </div>
+    <div><h4>Watch</h4><ul>
+      <li><a href="../../documentaries/">Documentaries</a></li>
+      <li><a href="https://www.youtube.com/@invisium" rel="noopener">YouTube channel</a></li>
+      <li><a href="../../interactive/">Interactive science</a></li></ul></div>
+    <div><h4>Encyclopedia</h4><ul><li><a href="../../encyclopedia/physics/">Physics</a></li><li><a href="../../encyclopedia/electronics/">Electronics</a></li><li><a href="../../encyclopedia/computing/">Computing</a></li><li><a href="../../encyclopedia/physiology/">Human physiology</a></li><li><a href="../../encyclopedia/robotics/">Robotics</a></li><li><a href="../../encyclopedia/energy/">Energy &amp; batteries</a></li><li><a href="../../encyclopedia/">All subjects</a></li></ul></div>
+    <div><h4>Invisium</h4><ul>
+      <li><a href="../../about/">Mission</a></li>
+      <li><a href="../../method/">Research method</a></li>
+      <li><a href="../../standards/">Editorial standards</a></li>
+      <li><a href="../../corrections/">Corrections</a></li>
+      <li><a href="../../sources/">Sources &amp; attribution</a></li>
+      <li><a href="../../contact/">Contact</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>&copy; 2026 Invisium. Independent science &amp; technology publication.</span>
+  <span>Illustrations are labelled where they show a generic or simplified mechanism. <a href="../../standards/">How we label</a>.</span></div>
+</div></footer>
+<script src="../../static/js/site.js?v=fe7dbb2692" defer></script>
+<script type="importmap">{"imports":{"three":"../../static/vendor/three/three.module.js"}}</script><script type="module" src="../../static/js/demos/battery.js?v=fe7dbb2692"></script>
+</body>
+</html>

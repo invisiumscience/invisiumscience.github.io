@@ -1,0 +1,54 @@
+{
+  "_about": "Shared brand-sites contract (brand_sites.py apply updates status, youtube_id, published_at and chapters). Editorial content lives in content/films/<slug>.json.",
+  "episodes": [
+    {
+      "slug": "how-your-phone-plays-music",
+      "title": "How Your Phone Plays Music",
+      "status": "published",
+      "youtube_id": "rypygsbqKsU",
+      "published_at": "2026-12-01",
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "Opening"
+        },
+        {
+          "t": "0:25",
+          "title": "A shiver in the air"
+        },
+        {
+          "t": "1:45",
+          "title": "Music becomes numbers"
+        },
+        {
+          "t": "3:07",
+          "title": "Throwing most of it away"
+        },
+        {
+          "t": "4:35",
+          "title": "The journey"
+        },
+        {
+          "t": "5:28",
+          "title": "Numbers back into voltage"
+        },
+        {
+          "t": "6:46",
+          "title": "The smallest loudspeaker"
+        },
+        {
+          "t": "7:38",
+          "title": "Cutting the cord"
+        },
+        {
+          "t": "8:20",
+          "title": "The last part of the process: you"
+        },
+        {
+          "t": "10:18",
+          "title": "Close"
+        }
+      ]
+    }
+  ]
+}

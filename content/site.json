@@ -1,0 +1,41 @@
+{
+  "name": "Invisium",
+  "signature": "Making the invisible visible.",
+  "base_url": "https://invisiumscience.github.io",
+  "youtube_url": "https://www.youtube.com/@invisium",
+  "description": "Invisium is an independent science and technology publication. Documentaries, encyclopedia entries and interactive demos about the hidden mechanisms inside everyday technology.",
+  "hero_image": "films/how-your-phone-plays-music/speaker",
+  "hero_alt": "A cut-away micro-speaker module glowing amber inside its housing, from the Invisium documentary How Your Phone Plays Music.",
+  "hero_lede": "Documentaries and explainers about the hidden mechanisms inside everyday technology: the physics you can't see, the engineering nobody shows you, and what is really happening.",
+  "footer_blurb": "An independent science and technology publication: documentaries, an encyclopedia and interactive demos about the hidden mechanisms of everyday life.",
+  "mission_statement": "Most of what makes modern technology work happens <em>too fast, too small or too far inside</em> to see. We slow it down, open it up, and show you, without pretending to know more than the evidence does.",
+  "pillars": [
+    {"k": "Real first", "t": "Start from the real thing", "d": "Every film begins with a real machine doing a real job. Visualisations are there to show what a camera cannot."},
+    {"k": "Labelled", "t": "Confirmed versus illustrative", "d": "When we draw a generic or simplified mechanism, we say so where it first appears. We never present a guess as a company's engineering."},
+    {"k": "Sourced", "t": "Every number has a source", "d": "Each figure traces back to a published reference, and anything we could not verify stays out of the script."}
+  ],
+  "editorial_order": ["about", "method", "standards", "corrections", "sources", "contact"],
+  "subjects": [
+    {"id": "physics", "name": "Physics", "blurb": "Waves, forces and energy: the rules every machine has to obey."},
+    {"id": "electronics", "name": "Electronics", "blurb": "How circuits turn voltages into information, and information back into motion."},
+    {"id": "computing", "name": "Computing", "blurb": "How data is measured, compressed, moved and rebuilt."},
+    {"id": "physiology", "name": "Human physiology", "blurb": "The biological machinery our technology is ultimately built for."},
+    {"id": "robotics", "name": "Robotics", "blurb": "Actuators, gears, balance and control: what it takes to make a machine move usefully."},
+    {"id": "energy", "name": "Energy & batteries", "blurb": "Where stored energy lives, how it moves, and what limits it."},
+    {"id": "ai", "name": "Artificial intelligence", "blurb": "How machines learn from data, and what they can and cannot yet do."},
+    {"id": "materials", "name": "Materials", "blurb": "The magnets, metals, polymers and crystals that make devices possible."},
+    {"id": "space", "name": "Space & future tech", "blurb": "Engineering at the edge: what is real, what is promised, and how to tell."}
+  ],
+  "home_stills": [
+    {"image": "films/how-your-phone-plays-music/air", "alt": "Rows of glowing beads representing air, with a narrow band compressed together.", "label": "Physics", "caption": "Sound is a squeeze that travels. The air itself stays where it is.", "article": "sound-is-a-pressure-wave"},
+    {"image": "films/how-your-phone-plays-music/sampling", "alt": "A smooth glowing curve measured by evenly spaced vertical stems.", "label": "Electronics", "caption": "Measured tens of thousands of times a second, a wave becomes a list of numbers.", "article": "sampling-and-quantisation"},
+    {"image": "films/how-your-phone-plays-music/compression", "alt": "A landscape of tall translucent columns, with low columns dissolving away.", "label": "Computing", "caption": "Lossy music streaming keeps what you are likely to hear and discards much of the rest.", "article": "perceptual-audio-compression"},
+    {"image": "films/how-your-phone-plays-music/hair-cells", "alt": "Rows of rounded cells topped by bundles of upright stereocilia.", "label": "Human physiology", "caption": "Near the threshold of hearing, hair-cell bundles bend by about the width of an atom.", "article": "how-the-ear-hears"}
+  ],
+  "upcoming": [
+    {"title": "Tesla's Optimus humanoid robot", "status": "In production", "subject": "robotics", "line": "What it would take for a humanoid robot to do useful work, and how to tell a demonstration from a job."},
+    {"title": "Inside a charging battery", "status": "In production", "subject": "energy", "line": "What actually moves inside a battery when you plug it in, and why charging fast is hard."},
+    {"title": "The engineering of touch", "status": "Planned", "subject": "physiology", "line": "How fingertips sense force, slip and texture, and why machines find it so difficult."},
+    {"title": "How a car sees with cameras", "status": "Planned", "subject": "ai", "line": "How a vehicle that relies on cameras turns pixels into a picture of the road."}
+  ]
+}

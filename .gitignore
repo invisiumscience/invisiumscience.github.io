@@ -1,0 +1,5 @@
+preview-screens/
+__pycache__/
+data/pending/
+data/.backups/
+.private-patterns

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling and quantisation: how sound becomes numbers · Invisium</title>
+<meta name="description" content="An analogue-to-digital converter measures a voltage tens of thousands of times a second and rounds each measurement to one of a fixed set of levels. Two numbers, sample rate and bit depth, decide what survives.">
+<link rel="canonical" href="https://invisiumscience.github.io/encyclopedia/electronics/sampling-and-quantisation/">
+<meta name="theme-color" content="#07080B">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Invisium">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sampling and quantisation: how sound becomes numbers">
+<meta property="og:description" content="An analogue-to-digital converter measures a voltage tens of thousands of times a second and rounds each measurement to one of a fixed set of levels. Two numbers, sample rate and bit depth, decide what survives.">
+<meta property="og:url" content="https://invisiumscience.github.io/encyclopedia/electronics/sampling-and-quantisation/">
+<meta property="og:image" content="https://invisiumscience.github.io/static/img/films/how-your-phone-plays-music/speaker-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../static/img/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../static/img/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../../static/img/brand/apple-touch-icon.png">
+<link rel="preload" href="../../../static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../static/fonts/sora-latin-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../../static/css/site.css?v=fe7dbb2692">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sampling and quantisation: how sound becomes numbers", "description": "An analogue-to-digital converter measures a voltage tens of thousands of times a second and rounds each measurement to one of a fixed set of levels. Two numbers, sample rate and bit depth, decide what survives.", "dateModified": "2026-12-10", "datePublished": "2026-12-10", "wordCount": 567, "author": {"@type": "Organization", "name": "Invisium", "url": "https://invisiumscience.github.io/"}, "publisher": {"@type": "Organization", "name": "Invisium", "logo": {"@type": "ImageObject", "url": "https://invisiumscience.github.io/static/img/brand/logo-512.png"}}, "mainEntityOfPage": "https://invisiumscience.github.io/encyclopedia/electronics/sampling-and-quantisation/", "articleSection": "Electronics", "image": "https://invisiumscience.github.io/static/img/films/how-your-phone-plays-music/sampling-1600.webp"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://invisiumscience.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Encyclopedia", "item": "https://invisiumscience.github.io/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "Electronics", "item": "https://invisiumscience.github.io/encyclopedia/electronics/"}, {"@type": "ListItem", "position": 4, "name": "Sampling and quantisation: how sound becomes numbers", "item": "https://invisiumscience.github.io/encyclopedia/electronics/sampling-and-quantisation/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../../" aria-label="Invisium home"><img class="brand-mark" src="../../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="../../../documentaries/">Documentaries</a><a href="../../../encyclopedia/" aria-current="page">Encyclopedia</a><a href="../../../interactive/">Interactive</a><a href="../../../standards/">Standards</a><a href="../../../about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">Home</a><span>/</span><a href="../../../encyclopedia/">Encyclopedia</a><span>/</span><a href="../../../encyclopedia/electronics/">Electronics</a><span>/</span>Sampling and quantisation: how sound becomes numbers</nav><h1>Sampling and quantisation: how sound becomes numbers</h1><p class="lede">An analogue-to-digital converter measures a voltage tens of thousands of times a second and rounds each measurement to one of a fixed set of levels. Two numbers, sample rate and bit depth, decide what survives.</p>
+<div class="meta-row" style="margin-top:18px"><span><b>Electronics</b></span><span>Updated 10 December 2026</span><span>3 min read</span></div></div></section>
+<section class="block" style="padding-top:48px"><div class="wrap"><figure class="article-hero reveal"><img src="../../../static/img/films/how-your-phone-plays-music/sampling-1600.webp" srcset="../../../static/img/films/how-your-phone-plays-music/sampling-800.webp 800w, ../../../static/img/films/how-your-phone-plays-music/sampling-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" width="1600" height="900" alt="A smooth glowing waveform measured by evenly spaced vertical stems topped with bright points." fetchpriority="high"><figcaption>From How Your Phone Plays Music. Illustrative: sampling drawn as stems on a wave, with far fewer levels than real audio.</figcaption></figure>
+<div class="article-layout" style="margin-top:48px"><article class="prose"><p>A microphone turns sound into a voltage that rises and falls in the same shape as the pressure wave: an <em>analogue</em> of it. Computers cannot store a continuously varying shape. They store numbers. An <strong>analogue-to-digital converter</strong> (ADC) bridges the gap by doing two things over and over: it measures the voltage at regular instants (<strong>sampling</strong>) and rounds each measurement to the nearest available level (<strong>quantisation</strong>).</p>
+
+<h2>How often: the Nyquist limit</h2>
+<p>The key result, usually credited to Harry Nyquist and Claude Shannon, is that a signal containing frequencies up to some limit can be captured completely if it is sampled at <strong>more than twice</strong> that limit. Human hearing tops out around 20 kHz, so audio needs a sample rate above 40 kHz.</p>
+<p>The standard rates are 44,100 samples per second (CD audio) and 48,000 (video, professional audio, and the internal rate of most phone audio systems). The odd-looking 44.1 kHz is a historical accident: early digital recordings were stored on video tape, and 44,100 was a rate that fitted both the American and European television formats.</p>
+
+<h2>What goes wrong if you sample too slowly</h2>
+<p>Sample a frequency above half the sample rate and it does not simply vanish. It masquerades as a lower frequency that was never there, an effect called <strong>aliasing</strong>. It is the audio equivalent of a car wheel appearing to spin backwards on film. To prevent it, converters put a low-pass <em>anti-aliasing</em> filter in front of the sampler to remove anything too high before it is measured.</p>
+
+<h2>How finely: bit depth</h2>
+<p>Each sample is stored as a whole number. With 16 bits there are 2<sup>16</sup> = <strong>65,536</strong> possible levels; with 24 bits, more than 16.7 million. The difference between the true voltage and the level it is rounded to is <strong>quantisation error</strong>, which can sound like noise or distortion. For a full-scale sine wave in an ideal uniform N-bit converter, counting quantisation noise across the full band up to half the sample rate, the signal-to-noise ratio is:</p>
+<div class="eq">SNR ≈ 6.02 × N + 1.76 dB &nbsp;→&nbsp; 16-bit ≈ 98 dB &nbsp;·&nbsp; 24-bit ≈ 146 dB</div>
+<p>When audio is reduced to a lower bit depth, engineers add a tiny amount of random noise called <strong>dither</strong>. It sounds counterintuitive, but it turns harsh distortion that tracks the music into a gentle, constant hiss that the ear ignores far more easily.</p>
+
+<h2>The numbers add up quickly</h2>
+<div class="eq">44,100 samples/s × 16 bits × 2 channels = 1,411,200 bits per second</div>
+<p>That is about 10.6 megabytes for every minute of uncompressed CD-quality stereo. A three-and-a-half-minute song is roughly 18.5 million individual measurements. This is why streaming services compress audio; see <a href="../../../encyclopedia/computing/perceptual-audio-compression/">perceptual audio compression</a>.</p>
+
+<h2>How real converters actually work</h2>
+<p>Textbooks, and our film, draw sampling as measuring the height of a wave at evenly spaced ticks. Modern audio converters are cleverer. Most are <strong>delta-sigma</strong> designs: they sample a very coarse (often one-bit) signal millions of times a second, shape the resulting noise up and out of the audible band, and then filter and decimate the result down to 44.1 or 48 kHz. The digital microphones inside phones often do this inside the microphone package itself.</p>
+<p>The same process runs in reverse on playback: a digital-to-analogue converter rebuilds the voltage, and a reconstruction filter smooths away the steps. In many phones that converter shares a chip with the amplifier; see <a href="../../../encyclopedia/electronics/class-d-amplifiers/">class-D amplifiers</a>.</p>
+
+<h2 id="sources">Sources</h2><ul class="src-list"><li><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-002.pdf" rel="noopener">MT-002: What the Nyquist Criterion Means to Your Sampled Data System Design</a> <span class="pub">· Analog Devices</span></li><li><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf" rel="noopener">MT-001: Taking the Mystery out of the Infamous Formula, &quot;SNR = 6.02N + 1.76dB&quot;</a> <span class="pub">· Analog Devices</span></li><li><a href="https://source.android.com/docs/core/audio/src" rel="noopener">Sample rate conversion</a> <span class="pub">· Android Open Source Project</span></li><li><a href="https://www.st.com/resource/en/application_note/an4426-tutorial-for-mems-microphones-stmicroelectronics.pdf" rel="noopener">Tutorial for MEMS microphones (AN4426)</a> <span class="pub">· STMicroelectronics</span></li></ul>
+<p class="mono" style="margin-top:28px;font-size:.68rem">Found an error? <a href="../../../corrections/">Tell us</a>; we correct openly.</p></article>
+<aside class="aside"><a class="card" href="../../../documentaries/how-your-phone-plays-music/"><div class="media"><img src="../../../static/img/films/how-your-phone-plays-music/speaker-1600.webp" srcset="../../../static/img/films/how-your-phone-plays-music/speaker-800.webp 800w, ../../../static/img/films/how-your-phone-plays-music/speaker-1600.webp 1600w" sizes="300px" width="1600" height="900" alt="A cut-away micro-speaker module glowing amber." loading="lazy" decoding="async"></div>
+<div class="body"><span class="tag">From the documentary</span><h3>How Your Phone Plays Music</h3></div></a><div><span class="kicker">Related entries</span><ul class="src-list" style="margin-top:10px"><li><a href="../../../encyclopedia/computing/perceptual-audio-compression/">Perceptual audio compression</a></li><li><a href="../../../encyclopedia/electronics/class-d-amplifiers/">Class-D amplifiers: music from a very fast switch</a></li><li><a href="../../../encyclopedia/physics/sound-is-a-pressure-wave/">Sound is a pressure wave</a></li></ul></div></aside></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="../../../" aria-label="Invisium home"><img class="brand-mark" src="../../../static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
+      <p class="foot-sig">Making the invisible visible.</p>
+      <p style="font-size:.92rem;max-width:26em">An independent science and technology publication: documentaries, an encyclopedia and interactive demos about the hidden mechanisms of everyday life.</p>
+    </div>
+    <div><h4>Watch</h4><ul>
+      <li><a href="../../../documentaries/">Documentaries</a></li>
+      <li><a href="https://www.youtube.com/@invisium" rel="noopener">YouTube channel</a></li>
+      <li><a href="../../../interactive/">Interactive science</a></li></ul></div>
+    <div><h4>Encyclopedia</h4><ul><li><a href="../../../encyclopedia/physics/">Physics</a></li><li><a href="../../../encyclopedia/electronics/">Electronics</a></li><li><a href="../../../encyclopedia/computing/">Computing</a></li><li><a href="../../../encyclopedia/physiology/">Human physiology</a></li><li><a href="../../../encyclopedia/robotics/">Robotics</a></li><li><a href="../../../encyclopedia/energy/">Energy &amp; batteries</a></li><li><a href="../../../encyclopedia/">All subjects</a></li></ul></div>
+    <div><h4>Invisium</h4><ul>
+      <li><a href="../../../about/">Mission</a></li>
+      <li><a href="../../../method/">Research method</a></li>
+      <li><a href="../../../standards/">Editorial standards</a></li>
+      <li><a href="../../../corrections/">Corrections</a></li>
+      <li><a href="../../../sources/">Sources &amp; attribution</a></li>
+      <li><a href="../../../contact/">Contact</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>&copy; 2026 Invisium. Independent science &amp; technology publication.</span>
+  <span>Illustrations are labelled where they show a generic or simplified mechanism. <a href="../../../standards/">How we label</a>.</span></div>
+</div></footer>
+<script src="../../../static/js/site.js?v=fe7dbb2692" defer></script>
+
+</body>
+</html>
