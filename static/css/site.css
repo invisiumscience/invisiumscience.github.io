@@ -228,8 +228,9 @@ a.card:hover .media img{transform:scale(1.04)}
 /* ---------- demos ---------- */
 .demo-stage{position:relative;aspect-ratio:16/9;min-height:340px;border-radius:8px;overflow:hidden;border:1px solid var(--steel);background:radial-gradient(120% 120% at 50% 0%,#12151b,var(--void))}
 .demo-stage canvas{width:100%!important;height:100%!important}
+@media (max-width:720px){.demo-stage{aspect-ratio:auto;width:100%;min-height:0;height:min(78vw,380px);min-height:300px}}
 .demo-stage .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--chrome)}
-.demo-hud{position:absolute;left:16px;top:14px;font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--chrome-lo);pointer-events:none}
+.demo-hud{position:absolute;left:16px;right:16px;top:14px;font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--chrome-lo);pointer-events:none}
 .demo-label{position:absolute;left:0;top:0;font:500 .66rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--chrome);white-space:nowrap;pointer-events:none;text-shadow:0 1px 6px #000}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;margin-top:22px;padding:22px;background:var(--graphite);border:1px solid var(--steel);border-radius:8px}
 .control label{display:flex;justify-content:space-between;font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--chrome);margin-bottom:10px}
