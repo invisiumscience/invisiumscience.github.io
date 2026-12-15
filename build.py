@@ -14,7 +14,7 @@ Standard library only. Content lives in ./content:
 
 The public address comes from --base-url, else INVISIUM_BASE_URL, else site.json "base_url". It is used only for
 canonical links, Open Graph, JSON-LD, the sitemap and robots.txt; every internal link is relative, and 404.html
-derives its absolute paths from the address's path (a project site at /name/ or an organisation site at /).
+derives its absolute paths from the address's path (a project site at /name/ or an organization site at /).
 """
 from __future__ import annotations
 
@@ -174,7 +174,7 @@ def footer(R: str) -> str:
       <li><a href="{R}contact/">Contact</a></li></ul></div>
   </div>
   <div class="foot-base"><span>&copy; {date.today().year} Invisium. Independent science &amp; technology publication.</span>
-  <span>Illustrations are labelled where they show a generic or simplified mechanism. <a href="{R}standards/">How we label</a>.</span></div>
+  <span>Illustrations are labeled where they show a generic or simplified mechanism. <a href="{R}standards/">How we label</a>.</span></div>
 </div></footer>"""
 
 
@@ -334,7 +334,7 @@ def build_home() -> None:
 <section class="block" aria-labelledby="inside">
   <div class="wrap">
     <div class="sec-head"><div><span class="kicker idx">02 · Inside the film</span><h2 id="inside">Every frame is an argument about what is really there.</h2>
-    <p>Our engineering visualisations slow time down by factors of millions and magnify motion that is smaller than an atom. Each links to the encyclopedia entry that explains it properly.</p></div></div>
+    <p>Our engineering visualizations slow time down by factors of millions and magnify motion that is smaller than an atom. Each links to the encyclopedia entry that explains it properly.</p></div></div>
     <div class="grid g4">{stills}</div>
   </div>
 </section>
@@ -426,7 +426,7 @@ def build_film(f: dict) -> None:
 
 <section class="block"><div class="wrap">
   <div class="sec-head"><div><span class="kicker idx">Engineering illustrations</span><h2>How we drew what cannot be filmed.</h2>
-  <p>These are frames from the film: procedural 3D visualisations built for it. They show generic mechanisms, simplified and slowed down, not any specific manufacturer's hardware.</p></div></div>
+  <p>These are frames from the film: procedural 3D visualizations built for it. They show generic mechanisms, simplified and slowed down, not any specific manufacturer's hardware.</p></div></div>
   <div class="gallery">{gallery}</div>
   <div class="note" style="margin-top:40px"><p><strong>What is simplified.</strong></p><ul style="margin:0;padding-left:1.1em">{simplifications}</ul></div>
 </div></section>

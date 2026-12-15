@@ -11,7 +11,7 @@ if (stage) {
   const { scene } = stage;
   const $ = (id) => document.getElementById(id);
   const W = 7.2, H = 3.2, D = 1.6;
-  const AX = -2.55, CX = 2.55, SEP = 0;         // electrode centres, separator plane
+  const AX = -2.55, CX = 2.55, SEP = 0;         // electrode centers, separator plane
   const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, metalness: 0.2, roughness: 0.6, ...o });
 
   // casing (glass-like shell, open front so the inside reads)
@@ -32,7 +32,7 @@ if (stage) {
     const s = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.11, D * 0.85), mat(0xa8823f, { metalness: 0.4, roughness: 0.45 }));
     s.position.y = -1.3 + i * 0.43; cathode.add(s);
   }
-  // current collectors (copper on the anode, aluminium on the cathode)
+  // current collectors (copper on the anode, aluminum on the cathode)
   const cu = new THREE.Mesh(new THREE.BoxGeometry(0.08, H, D * 0.9), mat(0xb87333, { metalness: 0.9, roughness: 0.3 })); cu.position.x = AX - 0.95; scene.add(cu);
   const al = new THREE.Mesh(new THREE.BoxGeometry(0.08, H, D * 0.9), mat(0xc9ccd1, { metalness: 0.9, roughness: 0.3 })); al.position.x = CX + 0.95; scene.add(al);
   // separator: thin porous membrane

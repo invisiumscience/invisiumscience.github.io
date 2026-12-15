@@ -2,14 +2,14 @@
 {"title": "Gear ratios: trading speed for torque", "subject": "robotics", "order": 8, "updated": "2026-12-10",
  "summary": "A gearbox cannot create power. It exchanges speed for torque. That trade is why many robot joints use reduction gears, and why some designers choose a smaller reduction when a joint must yield easily to an outside force.",
  "image": "demos/gear-ratio", "image_alt": "Two meshing metal spur gears on a dark stage, a small gold-rimmed driver and a larger driven gear.",
- "image_note": "From the Invisium interactive demo. Two idealised spur gears, not a specific product.",
+ "image_note": "From the Invisium interactive demo. Two idealized spur gears, not a specific product.",
  "demo": "gear-ratio", "related": ["how-robots-balance", "inside-a-lithium-ion-cell"],
  "sources": [
   {"title": "10.8 Work and Power for Rotational Motion, University Physics Volume 1", "publisher": "OpenStax, Rice University", "url": "https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion"},
   {"title": "MAE 3: Gear Ratios", "publisher": "UC San Diego, Department of Mechanical and Aerospace Engineering", "url": "https://mae3.eng.ucsd.edu/machine-design/gear-ratios"}
  ]}
 -->
-<p>Electric motors are good at spinning fast and bad at pushing hard. A small motor might turn several thousand times a minute while producing only a fraction of a newton-metre of torque. A robot's elbow needs almost the opposite: slow, controlled movement with enough force to lift something. Gears reconcile the two.</p>
+<p>Electric motors are good at spinning fast and bad at pushing hard. A small motor might turn several thousand times a minute while producing only a fraction of a newton-meter of torque. A robot's elbow needs almost the opposite: slow, controlled movement with enough force to lift something. Gears reconcile the two.</p>
 
 <h2>Teeth set the ratio</h2>
 <p>When two gears mesh, each tooth on the driver advances the driven gear by one tooth. Their imaginary <strong>pitch circles</strong> roll together at the same tangential speed, so a gear with three times as many teeth must turn three times more slowly. The <strong>gear ratio</strong> is the number of teeth on the driven gear divided by the number on the driving gear:</p>

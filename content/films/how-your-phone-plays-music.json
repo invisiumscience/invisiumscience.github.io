@@ -57,9 +57,9 @@
   "discoveries": [
     {
       "figure": "~343",
-      "unit": "metres per second in still air at about 20 °C",
-      "title": "Sound is a travelling squeeze, not travelling air",
-      "text": "In still, dry air at about 20 °C, sound travels at about 343 m/s, but each small pocket of air only moves back and forth around its place. For a locally plane travelling 1 kHz tone at 60 dB SPL, that motion is about 8 nm RMS; at the same SPL, lower frequencies move it further."
+      "unit": "meters per second in still air at about 20 °C",
+      "title": "Sound is a traveling squeeze, not traveling air",
+      "text": "In still, dry air at about 20 °C, sound travels at about 343 m/s, but each small pocket of air only moves back and forth around its place. For a locally plane traveling 1 kHz tone at 60 dB SPL, that motion is about 8 nm RMS; at the same SPL, lower frequencies move it further."
     },
     {
       "figure": "44,100",
@@ -87,7 +87,7 @@
     },
     {
       "figure": "≈ 0.3",
-      "unit": "nanometres near the threshold of hearing (textbook estimate)",
+      "unit": "nanometers near the threshold of hearing (textbook estimate)",
       "title": "Hearing works at atomic scale",
       "text": "Near the threshold of hearing, Purves and colleagues estimate hair-bundle motion in the cochlea at about 0.3 nm, roughly the diameter of a gold atom (a textbook estimate; frequency, place in the cochlea and level all matter). Loud sound can temporarily dull hearing. When it destroys cochlear hair cells in adult humans, those cells do not naturally grow back."
     }
@@ -139,7 +139,7 @@
       "image": "films/how-your-phone-plays-music/cochlea",
       "alt": "A translucent coiled cochlea with its spiral chambers visible.",
       "label": "The cochlea",
-      "caption": "Stylised anatomy: about two and a half turns of fluid-filled tube."
+      "caption": "Stylized anatomy: about two and a half turns of fluid-filled tube."
     },
     {
       "image": "films/how-your-phone-plays-music/hair-cells",
@@ -150,7 +150,7 @@
   ],
   "simplifications": [
     "Time and scale are illustrative: the animation slows the sound wave, sampling clock, amplifier and radio by different amounts so their cycles can be seen, and enlarges air, diaphragm and hair-bundle motion independently.",
-    "The stems and steps illustrate sampling and quantisation. Many audio converters use delta-sigma modulation, oversampling and filtering; other converter designs exist.",
+    "The stems and steps illustrate sampling and quantization. Many audio converters use delta-sigma modulation, oversampling and filtering; other converter designs exist.",
     "Bit depth is drawn with coarse visible steps; real 16-bit audio has 65,536 levels.",
     "Hardware is generic: one studio microphone, one audio chip, one speaker module. Real phones differ in where the converter, amplifier and signal processor live.",
     "The opening and closing scenes feature an invented person, created as computer-generated stills; no real person is depicted."
@@ -269,11 +269,11 @@
   ],
   "credits": [
     "Written, researched and produced by Invisium.",
-    "Engineering visualisations: procedural 3D scenes built for this film.",
+    "Engineering visualizations: procedural 3D scenes built for this film.",
     "Opening and closing music: Chopin, Nocturne in E-flat major, Op. 9 No. 2 (composition in the public domain; recording by Membeth via Wikimedia Commons, CC0 1.0).",
     "“The Complex”, “Floating Cities” and “Lightless Dawn” by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpts, edited.",
   "“Sci-Fi Score” by Arulo, Mixkit Stock Music Free License (no attribution required; credited anyway).",
-    "Listening demonstrations synthesised for this film."
+    "Listening demonstrations synthesized for this film."
   ],
   "disclosure": "The person in the opening and closing scenes is computer-generated. The mechanism shots are 3D illustrations of generic components.",
   "thumbnail": "films/how-your-phone-plays-music/thumbnail",

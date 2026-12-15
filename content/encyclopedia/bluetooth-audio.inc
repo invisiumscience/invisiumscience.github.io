@@ -1,8 +1,8 @@
 <!--meta
 {"title": "Bluetooth audio: cutting the cord", "subject": "computing", "order": 7, "updated": "2026-12-10",
  "summary": "Wireless earbuds usually do not receive the stream your phone downloaded. The phone commonly decodes it, re-encodes it with a Bluetooth codec, and sends it by radio to a converter and amplifier inside each earbud.",
- "image": "films/how-your-phone-plays-music/bluetooth", "image_alt": "Glowing data capsules travelling through darkness towards an earbud.",
- "image_note": "From How Your Phone Plays Music. Illustrative: the radio link drawn as travelling capsules.",
+ "image": "films/how-your-phone-plays-music/bluetooth", "image_alt": "Glowing data capsules traveling through darkness towards an earbud.",
+ "image_note": "From How Your Phone Plays Music. Illustrative: the radio link drawn as traveling capsules.",
  "film": "how-your-phone-plays-music", "related": ["perceptual-audio-compression", "class-d-amplifiers"],
  "sources": [
   {"title": "Bluetooth technology overview", "publisher": "Bluetooth SIG", "url": "https://www.bluetooth.com/learn-about-bluetooth/tech-overview/"},
@@ -17,7 +17,7 @@
 <p>With wired headphones, the phone (or a small USB-C adapter) does all the work: it converts the digital audio to a voltage, amplifies it, and copper carries that voltage to the earpieces. Wireless earbuds move most of that job into your ear.</p>
 
 <h2>Decode, mix, re-encode</h2>
-<p>On a common playback path, when you stream a song to earbuds, the phone first decodes the compressed stream back into raw samples, mixes in any system sounds, and sets the volume. Then it encodes the audio <em>again</em> with a Bluetooth codec and transmits it on the 2.4 GHz radio band. Each earbud contains its own radio, decoder, digital-to-analogue converter, amplifier and tiny driver.</p>
+<p>On a common playback path, when you stream a song to earbuds, the phone first decodes the compressed stream back into raw samples, mixes in any system sounds, and sets the volume. Then it encodes the audio <em>again</em> with a Bluetooth codec and transmits it on the 2.4 GHz radio band. Each earbud contains its own radio, decoder, digital-to-analog converter, amplifier and tiny driver.</p>
 
 <h2>Codecs and bitrates</h2>
 <table>

@@ -11,16 +11,16 @@
   {"title": "Lithium-Ion Battery", "publisher": "Clean Energy Institute, University of Washington", "url": "https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/"}
  ]}
 -->
-<p>Phones, laptops, power tools and electric cars all run on the same basic idea, recognised by the 2019 Nobel Prize in Chemistry awarded to John Goodenough, Stanley Whittingham and Akira Yoshino: store energy by moving lithium ions from one material into another, and make the electrons take the long way round.</p>
+<p>Phones, laptops, power tools and electric cars all run on the same basic idea, recognized by the 2019 Nobel Prize in Chemistry awarded to John Goodenough, Stanley Whittingham and Akira Yoshino: store energy by moving lithium ions from one material into another, and make the electrons take the long way round.</p>
 
 <h2>The four parts</h2>
 <ul>
 <li><strong>Anode</strong> (negative electrode during discharge): usually graphite, a form of carbon built from stacked sheets. Lithium can slip between the sheets, a process called <em>intercalation</em>.</li>
-<li><strong>Cathode</strong> (positive electrode): a lithium metal oxide or phosphate with its own layered or tunnelled structure, such as lithium cobalt oxide, nickel-manganese-cobalt oxides or lithium iron phosphate.</li>
+<li><strong>Cathode</strong> (positive electrode): a lithium metal oxide or phosphate with its own layered or tunneled structure, such as lithium cobalt oxide, nickel-manganese-cobalt oxides or lithium iron phosphate.</li>
 <li><strong>Electrolyte</strong>: a lithium salt dissolved in organic solvents. It carries lithium ions but does not conduct electrons.</li>
 <li><strong>Separator</strong>: a thin porous polymer film that keeps the electrodes from touching. Ions pass through its pores; electrons cannot.</li>
 </ul>
-<p>Thin metal foils, copper on the anode side and aluminium on the cathode side, collect the current and connect to the outside world.</p>
+<p>Thin metal foils, copper on the anode side and aluminum on the cathode side, collect the current and connect to the outside world.</p>
 
 <h2>Discharging: the downhill journey</h2>
 <p>A charged cell has much of its lithium packed into the graphite. Lithium is more stable in the cathode material, so when a circuit is connected, lithium ions leave the graphite, cross the electrolyte and the separator, and settle into the cathode. Each one leaves an electron behind. The separator blocks those electrons, so they flow out through the external circuit, through your phone, and into the cathode, where they reduce the oxide host and balance the charge as lithium enters its structure. That flow of electrons is the current that powers the device.</p>

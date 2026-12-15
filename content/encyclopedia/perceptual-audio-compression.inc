@@ -29,7 +29,7 @@
 <p>Bits are then spent where the model says the ear will notice, and withheld where it says the ear will not. The result is not a perfect copy. It is a copy designed to <em>sound</em> the same.</p>
 
 <h2>When it fails</h2>
-<p>Push the bitrate low enough and the model runs out of room. The typical damage is a swirly, watery quality in cymbals and reverb, smeared attacks on percussion, and a loss of high-frequency air. In our film, a phrase encoded at 32 kbit/s demonstrates the kind of damage that heavy compression causes; the exact artefacts depend on the encoder and the music.</p>
+<p>Push the bitrate low enough and the model runs out of room. The typical damage is a swirly, watery quality in cymbals and reverb, smeared attacks on percussion, and a loss of high-frequency air. In our film, a phrase encoded at 32 kbit/s demonstrates the kind of damage that heavy compression causes; the exact artifacts depend on the encoder and the music.</p>
 
 <h2>Delivering it</h2>
 <p>Streaming apps typically download audio in chunks a few seconds long. Apple, for example, recommends six-second segments for its HTTP Live Streaming format. Each chunk travels as many much smaller network packets. Players that support adaptive streaming can switch to a smaller version of the next chunk when the connection weakens. Which services use which codecs and segment lengths varies and is not always documented, so treat specific claims about a given app with care.</p>

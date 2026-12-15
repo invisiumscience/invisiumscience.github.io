@@ -1,4 +1,4 @@
-// Invisium — small, dependency-free page behaviour.
+// Invisium — small, dependency-free page behavior.
 (function () {
   "use strict";
   document.documentElement.classList.remove("no-js");

@@ -15,7 +15,7 @@
 <p>Encyclopedic summaries can point us to primary sources, but we do not rely on them alone for a number that appears on screen.</p>
 
 <h2>3. Show the working</h2>
-<p>Many striking figures are calculations, such as how long sound takes to cross 30 centimetres. We show the working beside the figure, so anyone can check the arithmetic from the cited constants: for the film's sound-travel estimate, 0.30 m ÷ 343 m/s ≈ 0.000875 s, or about 0.87 ms in air at about 20 °C.</p>
+<p>Many striking figures are calculations, such as how long sound takes to cross 30 centimeters. We show the working beside the figure, so anyone can check the arithmetic from the cited constants: for the film's sound-travel estimate, 0.30 m ÷ 343 m/s ≈ 0.000875 s, or about 0.87 ms in air at about 20 °C.</p>
 
 <h2>4. Mark what we could not verify</h2>
 <p>If a claim is widely repeated but we cannot find a reliable source for it, it is marked unverified. It is then either softened to what the evidence supports or removed. A claim that appears in many places is not thereby confirmed.</p>
@@ -24,7 +24,7 @@
 <p>Each factual line in the script is tied to an entry in the research file. Numbers that vary between people, devices or studies are given as typical values with "about" or "around", or moved to an on-screen note with their range.</p>
 
 <h2>6. Check the picture as well as the words</h2>
-<p>Every on-screen number must match the script's sources. Data graphics are drawn to scale; a log scale is labelled as one. Visualisations of generic mechanisms are labelled where they first appear; see our <a href="{{root}}standards/">standards</a>.</p>
+<p>Every on-screen number must match the script's sources. Data graphics are drawn to scale; a log scale is labeled as one. Visualizations of generic mechanisms are labeled where they first appear; see our <a href="{{root}}standards/">standards</a>.</p>
 
 <h2>7. Review before publishing</h2>
 <p>Our editorial standard calls for checking the finished script and film against the research file before publication: the wording, the numbers and what the pictures imply, and whether the explanation would leave a viewer with a correct picture rather than merely a defensible sentence. Corrections found after publication are handled under our <a href="{{root}}corrections/">corrections policy</a>.</p>

@@ -10,8 +10,8 @@
   "footer_blurb": "An independent science and technology publication: documentaries, an encyclopedia and interactive demos about the hidden mechanisms of everyday life.",
   "mission_statement": "Most of what makes modern technology work happens <em>too fast, too small or too far inside</em> to see. We slow it down, open it up, and show you, without pretending to know more than the evidence does.",
   "pillars": [
-    {"k": "Real first", "t": "Start from the real thing", "d": "Every film begins with a real machine doing a real job. Visualisations are there to show what a camera cannot."},
-    {"k": "Labelled", "t": "Confirmed versus illustrative", "d": "When we draw a generic or simplified mechanism, we say so where it first appears. We never present a guess as a company's engineering."},
+    {"k": "Real first", "t": "Start from the real thing", "d": "Every film begins with a real machine doing a real job. Visualizations are there to show what a camera cannot."},
+    {"k": "Labeled", "t": "Confirmed versus illustrative", "d": "When we draw a generic or simplified mechanism, we say so where it first appears. We never present a guess as a company's engineering."},
     {"k": "Sourced", "t": "Every number has a source", "d": "Each figure traces back to a published reference, and anything we could not verify stays out of the script."}
   ],
   "editorial_order": ["about", "method", "standards", "corrections", "sources", "contact"],
