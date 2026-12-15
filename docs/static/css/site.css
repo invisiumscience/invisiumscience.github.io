@@ -274,3 +274,10 @@ input[type=range]{width:100%;accent-color:var(--gold);height:28px;background:tra
 @media print{.site-header,.site-footer,.player,.nav-toggle{display:none}body{background:#fff;color:#111}h1,h2,h3{color:#111}}
 /* small screens: image full-bleed with a vertical scrim (kept last so it wins) */
 @media (max-width:860px){.hero-media{inset:0}.hero::before{background:linear-gradient(0deg,var(--void) 0%,var(--void) 38%,rgba(7,8,11,.55) 70%,rgba(7,8,11,.25) 100%)}}
+.player.premiere{aspect-ratio:16/9;display:grid;place-items:center;border:1px solid var(--steel);border-radius:8px;background:radial-gradient(120% 120% at 20% 0%,rgba(224,145,58,.14),transparent 55%),radial-gradient(120% 120% at 100% 100%,rgba(58,169,232,.12),transparent 55%),var(--graphite-2)}
+.player.premiere button{width:100%;height:100%;display:grid;place-items:center;gap:18px;background:none;border:0;color:var(--chrome-hi);cursor:pointer}
+.premiere-card{max-width:560px;text-align:center;padding:28px}
+.premiere-title{font-family:var(--display);font-size:clamp(1.3rem,3vw,2rem);font-weight:600;color:var(--chrome-hi);margin:12px 0}
+.chapters .ch{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:13px 0;color:var(--chrome)}
+.credit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
+@media (max-width:860px){.credit-grid{grid-template-columns:minmax(0,1fr)}.player.premiere{aspect-ratio:auto;min-height:260px}}

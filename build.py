@@ -94,12 +94,21 @@ def load_films() -> list[dict]:
             f["published"] = e["published_at"]
         if e.get("chapters"):
             f["chapters"] = [{"t": _secs(c["t"]), "title": c["title"]} for c in e["chapters"] if c.get("t") is not None]
-        if e.get("status") and e["status"] != "published":
+        if e.get("status") == "published":
+            f["status"] = "published"
+        elif e.get("status") and f.get("status") != "scheduled":
             films.pop(f["slug"])
-    return sorted(films.values(), key=lambda f: f["published"], reverse=True)
+    return sorted(films.values(), key=lambda f: f.get("published", ""), reverse=True)
 
 
-FILMS = load_films()
+def is_listed(f: dict) -> bool:
+    """Listed (home, documentaries index, sitemap) only once public on YouTube and given a card image."""
+    return bool(f.get("youtube_id")) and f.get("status") != "scheduled" and bool(f.get("card_image"))
+
+
+ALL_FILMS = load_films()
+FILMS = [f for f in ALL_FILMS if is_listed(f)]
+STANDALONE = [f for f in ALL_FILMS if not is_listed(f)]   # e.g. a scheduled premiere: page live, not listed yet
 FILM_BY = {f["slug"]: f for f in FILMS}
 ARTICLES = sorted((load_doc(p) for p in (CONTENT / "encyclopedia").glob("*.inc")), key=lambda a: (a[0].get("order", 99), a[0]["title"]))
 ART_BY = {m["slug"]: (m, b) for m, b in ARTICLES}
@@ -179,14 +188,14 @@ def footer(R: str) -> str:
 
 
 def layout(path: str, title: str, desc: str, body: str, *, og_image: str | None = None, jsonld: list | None = None,
-           scripts: str = "", og_type: str = "website", priority: str = "0.6") -> None:
+           scripts: str = "", og_type: str = "website", priority: str = "0.6", listed: bool = True) -> None:
     R = rel(path)
     url = f"{BASE}/{path}"
     full_title = title if title.startswith("Invisium") else f"{title} · Invisium"
     og = og_image or f"{BASE}/static/img/films/how-your-phone-plays-music/speaker-og.jpg"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     doc = f"""<!DOCTYPE html>
-<html lang="en-GB" class="no-js">
+<html lang="en-US" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -227,7 +236,7 @@ def layout(path: str, title: str, desc: str, body: str, *, og_image: str | None 
         dest = OUT / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(doc, encoding="utf-8")
-    if not path.endswith(".html"):
+    if listed and not path.endswith(".html"):
         SITEMAP.append((url, priority))
 
 
@@ -378,32 +387,90 @@ def build_home() -> None:
 def build_film(f: dict) -> None:
     path = f"documentaries/{f['slug']}/"
     R = rel(path)
-    yt = f["youtube_id"]
-    watch = f"https://www.youtube.com/watch?v={yt}"
-    chapters = "".join(f'<li><a href="{watch}&amp;t={c["t"]}s" rel="noopener"><time>{fmt_dur(c["t"])}</time><span>{esc(c["title"])}</span></a></li>' for c in f["chapters"])
-    disc = "".join(f"""<div class="discovery reveal"><div class="fig">{esc(d['figure'])}<small>{esc(d['unit'])}</small></div>
-<div><h3>{esc(d['title'])}</h3><p>{esc(d['text'])}</p></div></div>""" for d in f["discoveries"])
-    gallery = "".join(f"""<figure class="still reveal">{img_tag(R, g['image'], g['alt'], '(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw')}
-<figcaption><span class="mono">{esc(g['label'])}</span>{esc(g['caption'])}</figcaption></figure>""" for g in f["illustrations"])
-    simplifications = "".join(f"<li>{esc(s)}</li>" for s in f["simplifications"])
-    groups = "".join(f"""<div class="src-group"><h3>{esc(g['group'])}</h3><ul class="src-list">{''.join(f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["title"])}</a> <span class="pub">· {esc(s["publisher"])}</span></li>' for s in g['items'])}</ul></div>""" for g in f["sources"])
-    credits = "".join(f"<li>{esc(c)}</li>" for c in f["credits"])
-    related_art = "".join(article_card(ART_BY[a][0], R) for a in f["related_articles"] if a in ART_BY)
+    yt = f.get("youtube_id")
+    watch = f"https://www.youtube.com/watch?v={yt}" if yt else SITE["youtube_url"]
+    if yt:
+        chapters = "".join(f'<li><a href="{watch}&amp;t={c["t"]}s" rel="noopener"><time>{fmt_dur(c["t"])}</time><span>{esc(c["title"])}</span></a></li>' for c in f["chapters"])
+        chapter_note = "Chapter links open the film on YouTube at that point."
+    else:
+        chapters = "".join(f'<li><span class="ch"><time>{fmt_dur(c["t"])}</time><span>{esc(c["title"])}</span></span></li>' for c in f["chapters"])
+        chapter_note = "Chapter links will open the film on YouTube once it is public."
     paras = "".join(f"<p>{esc(p)}</p>" for p in f["description"])
     items = [("Home", ""), ("Documentaries", "documentaries/"), (f["title"], path)]
-    body = f"""
-<section class="film-hero"><div class="wrap">
-  {crumbs_html(R, items)}
-  <h1>{esc(f['title'])}</h1>
-  <div class="meta-row"><span><b>Published {human_date(f['published'])}</b></span><span>{fmt_dur(f['duration_s'])}</span><span>{esc(SUBJECTS[f['subject']]['name'])}</span><span>{len(f['chapters'])} chapters</span></div>
-  <p class="lede">{esc(f['premise'])}</p>
-  <div class="player">
+
+    if yt and f.get("thumbnail"):
+        player = f"""<div class="player">
     <button type="button" data-yt="{yt}" data-title="{esc(f['title'])}" aria-label="Play “{esc(f['title'])}” (loads the YouTube player)">
       <img src="{R}static/img/{f['thumbnail']}-1280.webp" srcset="{R}static/img/{f['thumbnail']}-640.webp 640w, {R}static/img/{f['thumbnail']}-1280.webp 1280w" sizes="(max-width:1240px) 100vw, 1180px" width="1280" height="720" alt="{esc(f['thumbnail_alt'])}" fetchpriority="high">
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#F6DC9C"/></svg></span>
     </button>
     <p class="consent">Pressing play loads the video from YouTube (privacy-enhanced mode). <a href="{watch}" rel="noopener">Watch on YouTube</a> instead.</p>
-  </div>
+  </div>"""
+    elif yt:
+        player = f"""<div class="player premiere"><button type="button" data-yt="{yt}" data-title="{esc(f['title'])}" aria-label="Play “{esc(f['title'])}” (loads the YouTube player)">
+      <span class="premiere-title">{esc(f['title'])}</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#F6DC9C"/></svg></span></button>
+    <p class="consent">Pressing play loads the video from YouTube (privacy-enhanced mode). <a href="{watch}" rel="noopener">Watch on YouTube</a> instead.</p></div>"""
+    else:
+        player = f"""<div class="player premiere" id="video" data-video-slot="{esc(f['slug'])}">
+    <div class="premiere-card"><span class="kicker">Premiere</span><p class="premiere-title">{esc(f['title'])}</p>
+    <p>{esc(f.get('premiere', 'The film will appear here once it is public on YouTube.'))}</p>
+    <p><a href="{SITE['youtube_url']}" rel="noopener">Invisium on YouTube</a></p></div></div>"""
+
+    meta = [f"<span><b>{'Published ' + human_date(f['published']) if f.get('published') and yt else 'Premieres ' + esc(f.get('premiere_short', 'soon'))}</b></span>",
+            f"<span>{fmt_dur(f['duration_s'])}</span>", f"<span>{esc(SUBJECTS[f['subject']]['name'])}</span>", f"<span>{len(f['chapters'])} chapters</span>"]
+
+    sections = []
+    if f.get("discoveries"):
+        disc = "".join(f"""<div class="discovery reveal"><div class="fig">{esc(d['figure'])}<small>{esc(d['unit'])}</small></div>
+<div><h3>{esc(d['title'])}</h3><p>{esc(d['text'])}</p></div></div>""" for d in f["discoveries"])
+        sections.append(f"""<section class="block"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker idx">Key discoveries</span><h2>{esc(f.get('discoveries_heading', 'What the film shows that you cannot see.'))}</h2><p>Every figure here is sourced below. Where a value varies between people or devices, we give the typical value and say so.</p></div></div>
+  <div class="discoveries">{disc}</div>
+</div></section>""")
+    if f.get("illustrations"):
+        gallery = "".join(f"""<figure class="still reveal">{img_tag(R, g['image'], g['alt'], '(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw')}
+<figcaption><span class="mono">{esc(g['label'])}</span>{esc(g['caption'])}</figcaption></figure>""" for g in f["illustrations"])
+        simp = "".join(f"<li>{esc(x)}</li>" for x in f.get("simplifications", []))
+        sections.append(f"""<section class="block"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker idx">Engineering illustrations</span><h2>How we drew what cannot be filmed.</h2>
+  <p>These are frames from the film: procedural 3D visualizations built for it. They show generic mechanisms, simplified and slowed down, not any specific manufacturer's hardware.</p></div></div>
+  <div class="gallery">{gallery}</div>
+  {f'<div class="note" style="margin-top:40px"><p><strong>What is simplified.</strong></p><ul style="margin:0;padding-left:1.1em">{simp}</ul></div>' if simp else ''}
+</div></section>""")
+    if f.get("about_pictures"):
+        sections.append(f"""<section class="block" id="about-the-pictures"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker idx">About the pictures</span><h2>What is real, and what we made.</h2></div></div>
+  <div class="note signal prose">{''.join(f'<p>{esc(x)}</p>' for x in f['about_pictures'])}</div>
+</div></section>""")
+
+    def src_item(s):
+        title = f'<a href="{esc(s["url"])}" rel="noopener">{esc(s["title"])}</a>' if s.get("url") else esc(s["title"])
+        return f'<li>{title} <span class="pub">· {esc(s["publisher"])}</span></li>'
+    groups = "".join(f"""<div class="src-group"><h3>{esc(g['group'])}</h3><ul class="src-list">{''.join(src_item(s) for s in g['items'])}</ul></div>""" for g in f["sources"])
+    credits = "".join(f"<li>{esc(c)}</li>" for c in f["credits"])
+
+    credit_block = ""
+    if f.get("credit_groups"):
+        def cred(c):
+            t = f'<a href="{esc(c["url"])}" rel="noopener">{esc(c["title"])}</a>' if c.get("url") else esc(c["title"])
+            return f'<li>{t}{" · " + esc(c["creator"]) if c.get("creator") else ""}{" <span class=\"pub\">· " + esc(c["note"]) + "</span>" if c.get("note") else ""}</li>'
+        cg = "".join(f"""<div class="src-group"><h3>{esc(g['group'])}{f' · <a href="{esc(g["license_url"])}" rel="noopener license">{esc(g["license"])}</a>' if g.get('license_url') else (' · ' + esc(g['license']) if g.get('license') else '')}</h3>
+<ul class="src-list">{''.join(cred(c) for c in g['items'])}</ul></div>""" for g in f["credit_groups"])
+        notes = "".join(f"<p>{esc(n)}</p>" for n in f.get("credit_notes", []))
+        credit_block = f"""<section class="block" id="credits"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker idx">Photo and footage credits</span><h2>Every picture we did not make ourselves.</h2>
+  {notes}</div></div>
+  <div class="credit-grid">{cg}</div>
+</div></section>"""
+
+    related_art = "".join(article_card(ART_BY[a][0], R) for a in f.get("related_articles", []) if a in ART_BY)
+    body = f"""
+<section class="film-hero"><div class="wrap">
+  {crumbs_html(R, items)}
+  <h1>{esc(f['title'])}</h1>
+  <div class="meta-row">{''.join(meta)}</div>
+  <p class="lede">{esc(f['premise'])}</p>
+  {player}
 </div></section>
 
 <section class="block"><div class="wrap two-col">
@@ -415,45 +482,36 @@ def build_film(f: dict) -> None:
   <div>
     <span class="kicker">Chapters</span>
     <ol class="chapters" style="margin-top:18px">{chapters}</ol>
-    <p class="mono" style="margin-top:14px;font-size:.68rem">Chapter links open the film on YouTube at that point.</p>
+    <p class="mono" style="margin-top:14px;font-size:.68rem">{chapter_note}</p>
   </div>
 </div></section>
-
-<section class="block"><div class="wrap">
-  <div class="sec-head"><div><span class="kicker idx">Key discoveries</span><h2>Six things the film shows that you cannot see.</h2><p>Every figure here is sourced below. Where a value varies between people or devices, we give the typical value and say so.</p></div></div>
-  <div class="discoveries">{disc}</div>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <div class="sec-head"><div><span class="kicker idx">Engineering illustrations</span><h2>How we drew what cannot be filmed.</h2>
-  <p>These are frames from the film: procedural 3D visualizations built for it. They show generic mechanisms, simplified and slowed down, not any specific manufacturer's hardware.</p></div></div>
-  <div class="gallery">{gallery}</div>
-  <div class="note" style="margin-top:40px"><p><strong>What is simplified.</strong></p><ul style="margin:0;padding-left:1.1em">{simplifications}</ul></div>
-</div></section>
-
-<section class="block"><div class="wrap two-col">
-  <div><span class="kicker">Sources</span><h2 style="margin-top:14px">Where every number comes from.</h2>
-  <p>The research file behind the script names a source for each figure. These are the published references it relied on. <a href="{R}method/">How we research and check</a>.</p>
+{''.join(sections)}
+<section class="block" id="sources"><div class="wrap two-col">
+  <div><span class="kicker">Sources</span><h2 style="margin-top:14px">{esc(f.get('sources_heading', 'Where every number comes from.'))}</h2>
+  <p>{esc(f.get('sources_intro', 'The research file behind the script names a source for each figure. These are the published references it relied on.'))} <a href="{R}method/">How we research and check</a>.</p>
   {groups}</div>
   <div><span class="kicker">Credits &amp; disclosure</span><ul class="src-list" style="margin-top:18px">{credits}</ul>
   <div class="note signal" style="margin-top:28px"><p>{esc(f['disclosure'])}</p></div></div>
 </div></section>
-
+{credit_block}
 <section class="block"><div class="wrap">
-  <div class="sec-head"><div><span class="kicker idx">Go deeper</span><h2>Encyclopedia entries from this film.</h2></div><a class="link-more" href="{R}encyclopedia/">All entries &rarr;</a></div>
-  <div class="grid g3">{related_art}</div>
-  <div class="sec-head" style="margin-top:80px"><div><span class="kicker idx">Next from Invisium</span><h2>In production.</h2></div></div>
+  {f'<div class="sec-head"><div><span class="kicker idx">Go deeper</span><h2>Encyclopedia entries from this film.</h2></div><a class="link-more" href="{R}encyclopedia/">All entries &rarr;</a></div><div class="grid g3" style="margin-bottom:80px">{related_art}</div>' if related_art else ''}
+  <div class="sec-head"><div><span class="kicker idx">Next from Invisium</span><h2>In production.</h2></div></div>
   <div class="grid g4">{upcoming_cards()}</div>
 </div></section>"""
-    video = {"@context": "https://schema.org", "@type": "VideoObject", "name": f["title"], "description": f["premise"] + " " + f["summary"],
-             "thumbnailUrl": [f"{BASE}/static/img/{f['thumbnail']}-1280.jpg"], "uploadDate": f["published"] + "T00:00:00Z",
+    jsonld = [crumbs_ld(items)]
+    if yt:
+        thumb = [f"{BASE}/static/img/{f['thumbnail']}-1280.jpg"] if f.get("thumbnail") else [f"{BASE}/static/img/brand/logo-512.png"]
+        jsonld.insert(0, {"@context": "https://schema.org", "@type": "VideoObject", "name": f["title"], "description": f["premise"] + " " + f["summary"],
+             "thumbnailUrl": thumb, "uploadDate": f.get("published", "") + "T00:00:00Z",
              "duration": iso_dur(f["duration_s"]), "embedUrl": f"https://www.youtube-nocookie.com/embed/{yt}", "contentUrl": watch,
              "publisher": {"@type": "Organization", "name": "Invisium", "logo": {"@type": "ImageObject", "url": f"{BASE}/static/img/brand/logo-512.png"}},
              "hasPart": [{"@type": "Clip", "name": c["title"], "startOffset": c["t"],
                           "endOffset": (f["chapters"][i + 1]["t"] if i + 1 < len(f["chapters"]) else f["duration_s"]), "url": f"{watch}&t={c['t']}s"}
-                         for i, c in enumerate(f["chapters"])]}
-    layout(path, f["title"], f["premise"] + " " + f["summary"], body, og_image=f"{BASE}/static/img/{f['og_image']}",
-           jsonld=[video, crumbs_ld(items)], og_type="video.other", priority="0.9")
+                         for i, c in enumerate(f["chapters"])]})
+    og = f"{BASE}/static/img/{f['og_image']}" if f.get("og_image") else f"{BASE}/static/img/brand/logo-512.png"
+    layout(path, f["title"], f["premise"] + " " + f["summary"], body, og_image=og,
+           jsonld=jsonld, og_type="video.other" if yt else "article", priority="0.9", listed=is_listed(f))
 
 
 def build_films_index() -> None:
@@ -636,7 +694,7 @@ def main() -> int:
     shutil.copytree(STATIC, OUT / "static")
     build_home()
     build_films_index()
-    for f in FILMS:
+    for f in FILMS + STANDALONE:
         build_film(f)
     build_encyclopedia()
     for m, b in ARTICLES:
