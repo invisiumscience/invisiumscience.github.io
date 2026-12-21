@@ -91,7 +91,7 @@ def film_from_video(e: dict) -> dict:
 def load_films() -> list[dict]:
     """content/films/*.json, overlaid with the shared brand-sites contract data/episodes.json (status, YouTube id, date, chapters),
     which `brand_sites.py apply` updates when a published film's draft is approved. Only published films with a written page show."""
-    films = {f["slug"]: f for f in (load_json(p) for p in (CONTENT / "films").glob("*.json"))}
+    films = {f["slug"]: f for f in (load_json(p) for p in sorted((CONTENT / "films").glob("*.json"), key=lambda p: p.name))}
     ep_file = ROOT / "data" / "episodes.json"
     for e in (load_json(ep_file).get("episodes", []) if ep_file.exists() else []):
         f = films.get(e.get("slug"))
@@ -126,12 +126,12 @@ FILM_BY = {f["slug"]: f for f in FILMS}
 LATEST = FILMS[0]                                         # newest first; a flagship film announced before its release counts as newest
 ARTICLES = sorted((load_doc(p) for p in (CONTENT / "encyclopedia").glob("*.inc")), key=lambda a: (a[0].get("order", 99), a[0]["title"]))
 ART_BY = {m["slug"]: (m, b) for m, b in ARTICLES}
-PAGES = {p.stem: load_doc(p) for p in (CONTENT / "pages").glob("*.inc")}
+PAGES = {p.stem: load_doc(p) for p in sorted((CONTENT / "pages").glob("*.inc"), key=lambda p: p.name)}
 DEMOS = load_json(CONTENT / "demos.json")
 DEMO_BY = {d["slug"]: d for d in DEMOS}
 SITEMAP: list[tuple[str, str]] = []
 import hashlib
-VER = hashlib.sha1(b"".join(p.read_bytes().replace(b"\r\n", b"\n") for p in sorted(STATIC.rglob("*")) if p.is_file() and p.suffix in (".css", ".js"))).hexdigest()[:10]
+VER = hashlib.sha1(b"".join(p.read_bytes().replace(b"\r\n", b"\n") for p in sorted(STATIC.rglob("*"), key=lambda p: p.relative_to(STATIC).as_posix()) if p.is_file() and p.suffix in (".css", ".js"))).hexdigest()[:10]
 
 
 def art_path(m: dict) -> str:
