@@ -79,6 +79,15 @@ def _secs(t) -> int:
     return n[0] * 3600 + n[1] * 60 + n[2] if len(n) == 3 else n[0] * 60 + n[1]
 
 
+def film_from_video(e: dict) -> dict:
+    """A film page from what YouTube shows: title, description, chapters and thumbnail."""
+    paras = e.get("description") or []
+    thumb = f"films/{e['slug']}/thumbnail"
+    return {"slug": e["slug"], "title": e["title"], "from_video": True, "premise": paras[0] if paras else "", "summary": paras[1] if len(paras) > 1 else "",
+            "description": paras[1:], "chapters": [], "duration_s": e.get("duration_s"), "sources": [], "credits": [],
+            "thumbnail": thumb, "thumbnail_alt": f"Thumbnail of the film “{e['title']}”", "og_image": f"{thumb}-og.jpg"}
+
+
 def load_films() -> list[dict]:
     """content/films/*.json, overlaid with the shared brand-sites contract data/episodes.json (status, YouTube id, date, chapters),
     which `brand_sites.py apply` updates when a published film's draft is approved. Only published films with a written page show."""
@@ -87,7 +96,11 @@ def load_films() -> list[dict]:
     for e in (load_json(ep_file).get("episodes", []) if ep_file.exists() else []):
         f = films.get(e.get("slug"))
         if not f:
-            continue                                   # a draft with no written page yet: the site session writes it first
+            if not (e.get("auto") and e.get("status") == "published" and e.get("youtube_id")):
+                continue
+            f = films[e["slug"]] = film_from_video(e)  # found by tools/new_videos.py: no written page needed
+        if e.get("title"):
+            f["title"] = e["title"]
         if e.get("youtube_id"):
             f["youtube_id"] = e["youtube_id"]
         if e.get("published_at"):
@@ -98,18 +111,19 @@ def load_films() -> list[dict]:
             f["status"] = "published"
         elif e.get("status") and f.get("status") != "scheduled" and not f.get("flagship"):
             films.pop(f["slug"])
-    return sorted(films.values(), key=lambda f: (bool(f.get("flagship")), f.get("published", "")), reverse=True)
+    return sorted(films.values(), key=lambda f: (f.get("published") or "9999", bool(f.get("flagship"))), reverse=True)
 
 
 def is_listed(f: dict) -> bool:
     """Listed (home, films index, sitemap) once public on YouTube and given a card image; the flagship film is listed at once."""
-    return bool(f.get("youtube_id") or f.get("flagship")) and f.get("status") != "scheduled" and bool(f.get("card_image"))
+    return bool(f.get("youtube_id") or f.get("flagship")) and f.get("status") != "scheduled" and bool(f.get("card_image") or f.get("from_video"))
 
 
 ALL_FILMS = load_films()
 FILMS = [f for f in ALL_FILMS if is_listed(f)]
 STANDALONE = [f for f in ALL_FILMS if not is_listed(f)]   # e.g. a scheduled premiere: page live, not listed yet
 FILM_BY = {f["slug"]: f for f in FILMS}
+LATEST = FILMS[0]                                         # newest first; a flagship film announced before its release counts as newest
 ARTICLES = sorted((load_doc(p) for p in (CONTENT / "encyclopedia").glob("*.inc")), key=lambda a: (a[0].get("order", 99), a[0]["title"]))
 ART_BY = {m["slug"]: (m, b) for m, b in ARTICLES}
 PAGES = {p.stem: load_doc(p) for p in (CONTENT / "pages").glob("*.inc")}
@@ -117,7 +131,7 @@ DEMOS = load_json(CONTENT / "demos.json")
 DEMO_BY = {d["slug"]: d for d in DEMOS}
 SITEMAP: list[tuple[str, str]] = []
 import hashlib
-VER = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(STATIC.rglob("*")) if p.is_file() and p.suffix in (".css", ".js"))).hexdigest()[:10]
+VER = hashlib.sha1(b"".join(p.read_bytes().replace(b"\r\n", b"\n") for p in sorted(STATIC.rglob("*")) if p.is_file() and p.suffix in (".css", ".js"))).hexdigest()[:10]
 
 
 def art_path(m: dict) -> str:
@@ -186,7 +200,7 @@ def footer(R: str) -> str:
     <div><h4>Invisium</h4><ul>
 {pages}</ul></div>
   </div>
-  <div class="foot-base"><span>&copy; {date.today().year} Invisium</span></div>
+  <div class="foot-base"><span>&copy; {LATEST.get("published", str(date.today().year))[:4]} Invisium</span></div>
 </div></footer>"""
 
 
@@ -238,7 +252,7 @@ def layout(path: str, title: str, desc: str, body: str, *, og_image: str | None 
     if path == "":
         dest = OUT / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(doc, encoding="utf-8")
+    dest.write_text(doc, encoding="utf-8", newline="\n")
     if listed and not path.endswith(".html"):
         SITEMAP.append((url, priority))
 
@@ -285,8 +299,10 @@ def article_card(m: dict, R: str) -> str:
 
 
 def film_card(f: dict, R: str) -> str:
-    return f"""<a class="film reveal" href="{R}documentaries/{f['slug']}/"><div class="media">{img_tag(R, f['card_image'], f['card_image_alt'], '(max-width:620px) 100vw, 50vw')}</div>
-<h3>{esc(f['title'])}</h3><p>{esc(f['summary'] if f.get('flagship') else f['premise'])}</p><span class="when">{fmt_dur(f['duration_s'])}</span></a>"""
+    media = img_tag(R, f['card_image'], f['card_image_alt'], '(max-width:620px) 100vw, 50vw') if f.get("card_image") else poster(f, R)
+    when = fmt_dur(f['duration_s']) if f.get("duration_s") else human_date(f["published"])
+    return f"""<a class="film reveal" href="{R}documentaries/{f['slug']}/"><div class="media">{media}</div>
+<h3>{esc(f['title'])}</h3><p>{esc(f['summary'] if f.get('flagship') else f['premise'])}</p><span class="when">{when}</span></a>"""
 
 
 def external_card(x: dict, R: str) -> str:
@@ -294,9 +310,17 @@ def external_card(x: dict, R: str) -> str:
 <h3>{esc(x['title'])}</h3><p>{esc(x['line'])}</p><span class="when">{fmt_dur(x['duration_s'])} · Watch on YouTube</span></a>"""
 
 
-def earlier_cards(R: str, skip: str = "") -> str:
+def earlier_cards(R: str, skip: str = "", most: int | None = None) -> str:
+    """Every film but the latest (and `skip`), newest first: films newer than the written list, then that list."""
     ext = SITE["external_films"]
-    return "".join(external_card(ext[k], R) if k in ext else film_card(FILM_BY[k], R) for k in SITE["earlier"] if k != skip)
+    keys = [f["slug"] for f in FILMS if f is not LATEST and f["slug"] not in SITE["earlier"]] + [k for k in SITE["earlier"] if k != LATEST["slug"]]
+    keys = [k for k in keys if k != skip and (k in ext or k in FILM_BY)][:most]
+    return "".join(external_card(ext[k], R) if k in ext else film_card(FILM_BY[k], R) for k in keys)
+
+
+def earlier_intro() -> str:
+    """The written line describes the films made before the flagship, so it goes once the flagship is itself an earlier film."""
+    return f"<p>{esc(SITE['earlier_intro'])}</p>" if LATEST.get("flagship") else ""
 
 
 def poster(f: dict, R: str, eager: bool = False) -> str:
@@ -313,12 +337,14 @@ def demo_card(d: dict, R: str) -> str:
 # ------------------------------------------------------------------ pages
 def build_home() -> None:
     R = rel("")
-    f = FILM_BY[SITE["flagship"]]
+    f = LATEST
     h, c = SITE["hero"], SITE["closing"]
     page = f"{R}documentaries/{f['slug']}/"
     cta = "Watch the new film" if f.get("youtube_id") else "Discover the new film"
     ages = "".join(f"""<article class="age{' age-right' if a.get('side') == 'right' else ''}">{wide_img(R, a['image'], a['alt'])}
 <div class="wrap"><div class="age-text"><h3 class="card-title">{esc(a['year'])}</h3><hr class="title-rule"><p class="card-sub">{esc(a['level'])}</p><p>{esc(a['text'])}</p></div></div></article>""" for a in SITE["ages"])
+    big = FILM_BY[SITE["flagship"]]                        # the film these scenes come from, named once a newer film leads the page
+    ages_from = "" if f is big else f'<p><a class="link-more" href="{R}documentaries/{big["slug"]}/">From “{esc(big["title"])}” &rarr;</a></p>'
     questions = "".join(f"""<figure class="question reveal">{img_tag(R, q['image'], q['alt'], '(max-width:760px) 100vw, 50vw')}
 <figcaption><span>{esc(q['k'])}</span><p>{esc(q['q'])}</p></figcaption></figure>""" for q in SITE["frontiers"])
     body = f"""
@@ -337,14 +363,14 @@ def build_home() -> None:
     <div>
       <p class="card-sub">The new film</p>
       <h2 id="new-film">{esc(f['title'])}</h2>
-      <p>{esc(f['premise'])}</p>
+      {f"<p>{esc(f['premise'])}</p>" if f['premise'] else ""}
       <div class="cta-row"><a class="btn btn-line" href="{page}">Enter the film {ARROW}</a></div>
     </div>
   </div>
 </section>
 
 <section class="ages" aria-labelledby="ages">
-  <div class="wrap ages-head"><h2 id="ages">{esc(SITE['ages_heading'])}</h2><p class="lede">{esc(SITE['ages_intro'])}</p></div>
+  <div class="wrap ages-head"><h2 id="ages">{esc(SITE['ages_heading'])}</h2><p class="lede">{esc(SITE['ages_intro'])}</p>{ages_from}</div>
   {ages}
 </section>
 
@@ -357,8 +383,8 @@ def build_home() -> None:
 
 <section class="block" aria-labelledby="earlier">
   <div class="wrap">
-    <div class="sec-head"><div><h2 id="earlier">{esc(SITE['earlier_heading'])}</h2><p>{esc(SITE['earlier_intro'])}</p></div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
-    <div class="grid g4">{earlier_cards(R)}</div>
+    <div class="sec-head"><div><h2 id="earlier">{esc(SITE['earlier_heading'])}</h2>{earlier_intro()}</div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
+    <div class="grid g4">{earlier_cards(R, most=4)}</div>
   </div>
 </section>
 
@@ -406,7 +432,7 @@ def build_film(f: dict) -> None:
     <p>{esc(f.get('premiere', 'The film will appear here once it is public on YouTube.'))}</p>
     <p><a href="{SITE['youtube_url']}" rel="noopener">Invisium on YouTube</a></p></div></div>"""
 
-    meta = ([f"<span>{human_date(f['published'])}</span>"] if f.get("published") and yt else []) + [f"<span>{fmt_dur(f['duration_s'])}</span>", f"<span>{len(f['chapters'])} chapters</span>"]
+    meta = ([f"<span>{human_date(f['published'])}</span>"] if f.get("published") and yt else []) + ([f"<span>{fmt_dur(f['duration_s'])}</span>"] if f.get("duration_s") else []) + ([f"<span>{len(f['chapters'])} chapters</span>"] if f["chapters"] else [])
 
     sections = []
     if f.get("gallery"):
@@ -466,23 +492,16 @@ def build_film(f: dict) -> None:
   <div><span class="kicker">Credits &amp; disclosure</span><ul class="src-list" style="margin-top:18px">{credits}</ul>
   <div class="note signal" style="margin-top:28px"><p>{esc(f['disclosure'])}</p></div></div>
 </div></section>"""
+    elif f.get("from_video"):
+        sources_block = f"""<section class="block"><div class="wrap"><p class="fine">Sources and full credits are listed in the <a href="{watch}" rel="noopener">film's description on YouTube</a>.</p></div></section>"""
     else:
         sources_block = f"""<section class="block"><div class="wrap"><div class="intro"><h2>Credits</h2></div><ul class="src-list credits">{credits}</ul></div></section>"""
 
     related_art = "".join(article_card(ART_BY[a][0], R) for a in f.get("related_articles", []) if a in ART_BY)
-    body = f"""
-<section class="film-hero"><div class="wrap">
-  {crumbs_html(R, items)}
-  <h1>{esc(f['title'])}</h1>
-  <div class="meta-row">{''.join(meta)}</div>
-  <p class="lede">{esc(f['premise'])}</p>
-  {player}
-</div></section>
-
-<section class="block"><div class="wrap two-col">
+    about = f"""<section class="block"><div class="wrap two-col">
   <div>
     <span class="kicker">About the film</span>
-    <h2 style="margin-top:14px">{esc(f['headline'])}</h2>
+    <h2 style="margin-top:14px">{esc(f.get('headline', ''))}</h2>
     {paras}
   </div>
   <div>
@@ -490,27 +509,41 @@ def build_film(f: dict) -> None:
     <ol class="chapters" style="margin-top:18px">{chapters}</ol>
     {f'<p class="fine">{chapter_note}</p>' if chapter_note else ''}
   </div>
+</div></section>"""
+    if f.get("from_video"):
+        text = f'<div><span class="kicker">About the film</span><div style="margin-top:14px">{paras}</div></div>' if paras else ""
+        marks = f'<div><span class="kicker">Chapters</span><ol class="chapters" style="margin-top:18px">{chapters}</ol><p class="fine">{chapter_note}</p></div>' if chapters else ""
+        about = f'<section class="block"><div class="wrap{" two-col" if text and marks else ""}">{text}{marks}</div></section>' if text or marks else ""
+    body = f"""
+<section class="film-hero"><div class="wrap">
+  {crumbs_html(R, items)}
+  <h1>{esc(f['title'])}</h1>
+  <div class="meta-row">{''.join(meta)}</div>
+  {f"""<p class="lede">{esc(f['premise'])}</p>""" if f['premise'] else ""}
+  {player}
 </div></section>
+
+{about}
 {''.join(sections)}
 {sources_block}
 {credit_block}
 <section class="block"><div class="wrap">
   {f'<div class="sec-head"><div><span class="kicker idx">Go deeper</span><h2>Encyclopedia entries from this film.</h2></div><a class="link-more" href="{R}encyclopedia/">All entries &rarr;</a></div><div class="grid g3" style="margin-bottom:80px">{related_art}</div>' if related_art else ''}
-  <div class="sec-head"><div><h2>{'Earlier films' if f.get('flagship') else 'More films'}</h2></div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
-  <div class="grid {'g4' if f.get('flagship') else 'g3'}">{'' if f.get('flagship') else film_card(FILM_BY[SITE['flagship']], R)}{earlier_cards(R, f['slug']) if f.get('flagship') else ''.join([external_card(SITE['external_films'][k], R) for k in ('storage', 'battery')])}</div>
+  <div class="sec-head"><div><h2>{'Earlier films' if f is LATEST else 'More films'}</h2></div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
+  <div class="grid {'g4' if f is LATEST else 'g3'}">{earlier_cards(R, f['slug'], 4) if f is LATEST else film_card(LATEST, R) + earlier_cards(R, f['slug'], 2)}</div>
 </div></section>"""
     jsonld = [crumbs_ld(items)]
     if yt:
         thumb = [f"{BASE}/static/img/{f['thumbnail']}-1280.jpg"] if f.get("thumbnail") else [f"{BASE}/static/img/brand/logo-512.png"]
-        jsonld.insert(0, {"@context": "https://schema.org", "@type": "VideoObject", "name": f["title"], "description": f["premise"] + " " + f["summary"],
+        jsonld.insert(0, {"@context": "https://schema.org", "@type": "VideoObject", "name": f["title"], "description": (f["premise"] + " " + f["summary"]).strip() or f["title"],
              "thumbnailUrl": thumb, "uploadDate": f.get("published", "") + "T00:00:00Z",
-             "duration": iso_dur(f["duration_s"]), "embedUrl": f"https://www.youtube-nocookie.com/embed/{yt}", "contentUrl": watch,
+             **({"duration": iso_dur(f["duration_s"])} if f.get("duration_s") else {}), "embedUrl": f"https://www.youtube-nocookie.com/embed/{yt}", "contentUrl": watch,
              "publisher": {"@type": "Organization", "name": "Invisium", "logo": {"@type": "ImageObject", "url": f"{BASE}/static/img/brand/logo-512.png"}},
              "hasPart": [{"@type": "Clip", "name": c["title"], "startOffset": c["t"],
-                          "endOffset": (f["chapters"][i + 1]["t"] if i + 1 < len(f["chapters"]) else f["duration_s"]), "url": f"{watch}&t={c['t']}s"}
+                          **({"endOffset": end} if (end := f["chapters"][i + 1]["t"] if i + 1 < len(f["chapters"]) else f.get("duration_s")) else {}), "url": f"{watch}&t={c['t']}s"}
                          for i, c in enumerate(f["chapters"])]})
     og = f"{BASE}/static/img/{f['og_image']}" if f.get("og_image") else f"{BASE}/static/img/brand/logo-512.png"
-    layout(path, f["title"], f["premise"] + " " + f["summary"], body, og_image=og,
+    layout(path, f["title"], (f["premise"] + " " + f["summary"]).strip() or f["title"], body, og_image=og,
            jsonld=jsonld, og_type="video.other" if yt else "article", priority="0.9", listed=is_listed(f))
 
 
@@ -518,17 +551,17 @@ def build_films_index() -> None:
     path = "documentaries/"
     R = rel(path)
     items = [("Home", ""), ("Films", path)]
-    f = FILM_BY[SITE["flagship"]]
+    f = LATEST
     page = f"{R}documentaries/{f['slug']}/"
     body = f"""<section class="page-head"><div class="wrap">{crumbs_html(R, items)}<h1>Films</h1>
 <p class="lede">Each film takes one immense question and follows it as far as imagination and physics will carry it.</p></div></section>
 <section class="block"><div class="wrap feature">
 <a class="feature-media" href="{page}" aria-label="{esc(f['title'])}">{poster(f, R, eager=True)}</a>
-<div><p class="card-sub">The new film</p><h2>{esc(f['title'])}</h2><p>{esc(f['summary'])}</p><p>{esc(f['description'][-1])}</p>
+<div><p class="card-sub">The new film</p><h2>{esc(f['title'])}</h2>{''.join(f"<p>{esc(x)}</p>" for x in ([f['premise'], f['summary']] if f.get('from_video') else [f['summary'], f['description'][-1]]) if x)}
 <div class="cta-row"><a class="btn btn-gold" href="{page}">Enter the film {ARROW}</a></div></div>
 </div></section>
 <section class="block"><div class="wrap">
-<div class="sec-head"><div><h2>{esc(SITE['earlier_heading'])}</h2><p>{esc(SITE['earlier_intro'])}</p></div><a class="link-more" href="{SITE['youtube_url']}" rel="noopener">YouTube channel &rarr;</a></div>
+<div class="sec-head"><div><h2>{esc(SITE['earlier_heading'])}</h2>{earlier_intro()}</div><a class="link-more" href="{SITE['youtube_url']}" rel="noopener">YouTube channel &rarr;</a></div>
 <div class="grid g2 films-2">{earlier_cards(R)}</div>
 </div></section>"""
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
@@ -665,11 +698,10 @@ def build_404() -> None:
 
 
 def write_meta() -> None:
-    today = date.today().isoformat()
-    urls = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>" for u, p in SITEMAP)
-    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    urls = "".join(f"<url><loc>{u}</loc><priority>{p}</priority></url>" for u, p in SITEMAP)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8", newline="\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8", newline="\n")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
 
 
 def check(release: bool) -> list[str]:

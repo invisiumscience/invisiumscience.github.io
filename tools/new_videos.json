@@ -1,0 +1,37 @@
+{
+  "channel_id": "UCp01LJLjarh265RNECqKbWQ",
+  "since": "2026-12-21T00:00:00-08:00",
+  "also_listed": [
+    "ZINK9zW3I8Q",
+    "nMOQDXJhgN4"
+  ],
+  "thumbnails": [
+    {
+      "path": "static/img/films/{slug}/thumbnail-640.webp",
+      "w": 640,
+      "h": 360
+    },
+    {
+      "path": "static/img/films/{slug}/thumbnail-1280.webp",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "path": "static/img/films/{slug}/thumbnail-1280.jpg",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "path": "static/img/films/{slug}/thumbnail-og.jpg",
+      "w": 1200,
+      "h": 630
+    }
+  ],
+  "pages": "docs",
+  "build": [
+    [
+      "build.py",
+      "--release"
+    ]
+  ]
+}
