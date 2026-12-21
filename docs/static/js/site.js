@@ -43,7 +43,7 @@
       f.referrerPolicy = "strict-origin-when-cross-origin";
       f.allowFullscreen = true;
       btn.parentNode.replaceChild(f, btn);
-      var consent = document.querySelector(".player .consent");
+      var consent = document.querySelector(".consent");
       if (consent) consent.remove();
       f.focus();
     });

@@ -390,12 +390,13 @@ def build_film(f: dict) -> None:
       <img src="{R}static/img/{f['thumbnail']}-1280.webp" srcset="{R}static/img/{f['thumbnail']}-640.webp 640w, {R}static/img/{f['thumbnail']}-1280.webp 1280w" sizes="(max-width:1240px) 100vw, 1180px" width="1280" height="720" alt="{esc(f['thumbnail_alt'])}" fetchpriority="high">
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#F6DC9C"/></svg></span>
     </button>
-    <p class="consent">Pressing play loads the video from YouTube (privacy-enhanced mode). <a href="{watch}" rel="noopener">Watch on YouTube</a> instead.</p>
-  </div>"""
+</div>
+  <p class="consent slot-note">Pressing play loads the video from YouTube (privacy-enhanced mode). <a href="{watch}" rel="noopener">Watch on YouTube</a> instead.</p>"""
     elif yt:
         player = f"""<div class="player premiere"><button type="button" data-yt="{yt}" data-title="{esc(f['title'])}" aria-label="Play “{esc(f['title'])}” (loads the YouTube player)">
       <span class="premiere-title">{esc(f['title'])}</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#F6DC9C"/></svg></span></button>
-    <p class="consent">Pressing play loads the video from YouTube (privacy-enhanced mode). <a href="{watch}" rel="noopener">Watch on YouTube</a> instead.</p></div>"""
+</div>
+  <p class="consent slot-note">Pressing play loads the video from YouTube (privacy-enhanced mode). <a href="{watch}" rel="noopener">Watch on YouTube</a> instead.</p>"""
     elif f.get("flagship"):   # no YouTube id yet: the owner's thumbnail links to the channel; set youtube_id in data/episodes.json to embed the film
         player = f"""<a class="player" data-video-slot="{esc(f['slug'])}" href="{SITE['youtube_url']}" rel="noopener" aria-label="Invisium on YouTube">{poster(f, R, eager=True)}</a>
   <p class="slot-note">Our films are released on <a href="{SITE['youtube_url']}" rel="noopener">the Invisium YouTube channel</a>.</p>"""
