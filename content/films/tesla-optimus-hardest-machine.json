@@ -1,9 +1,7 @@
 {
   "slug": "tesla-optimus-hardest-machine",
   "title": "How Tesla's Optimus Robot Actually Works",
-  "status": "scheduled",
-  "premiere": "The film premieres on YouTube on Tuesday, December 15, 2026, at 7:00 p.m. Pacific Time. It will play here once it is public.",
-  "premiere_short": "December 15, 2026",
+  "status": "published",
   "duration_s": 812,
   "subject": "robotics",
   "headline": "Five hard problems stand between a humanoid robot and real work.",
@@ -463,5 +461,12 @@
   "related_articles": [
     "how-robots-balance",
     "gear-ratios"
-  ]
+  ],
+  "youtube_id": "lNh7owKPiXE",
+  "published": "2026-12-15",
+  "thumbnail": "films/tesla-optimus-hardest-machine/thumbnail",
+  "thumbnail_alt": "The words Inside Optimus beside a humanoid robot holding an egg between two fingers.",
+  "card_image": "films/tesla-optimus-hardest-machine/bar",
+  "card_image_alt": "A humanoid robot standing alone behind a dark, lamplit bar.",
+  "og_image": "films/tesla-optimus-hardest-machine/bar-og.jpg"
 }

@@ -3,39 +3,181 @@
   "signature": "Making the invisible visible.",
   "base_url": "https://invisiumscience.github.io",
   "youtube_url": "https://www.youtube.com/@invisium",
-  "description": "Invisium is an independent science and technology publication. Documentaries, encyclopedia entries and interactive demos about the hidden mechanisms inside everyday technology.",
-  "hero_image": "films/how-your-phone-plays-music/speaker",
-  "hero_alt": "A cut-away micro-speaker module glowing amber inside its housing, from the Invisium documentary How Your Phone Plays Music.",
-  "hero_lede": "Documentaries and explainers about the hidden mechanisms inside everyday technology: the physics you can't see, the engineering nobody shows you, and what is really happening.",
-  "footer_blurb": "An independent science and technology publication: documentaries, an encyclopedia and interactive demos about the hidden mechanisms of everyday life.",
-  "mission_statement": "Most of what makes modern technology work happens <em>too fast, too small or too far inside</em> to see. We slow it down, open it up, and show you, without pretending to know more than the evidence does.",
-  "pillars": [
-    {"k": "Real first", "t": "Start from the real thing", "d": "Every film begins with a real machine doing a real job. Visualizations are there to show what a camera cannot."},
-    {"k": "Labeled", "t": "Confirmed versus illustrative", "d": "When we draw a generic or simplified mechanism, we say so where it first appears. We never present a guess as a company's engineering."},
-    {"k": "Sourced", "t": "Every number has a source", "d": "Each figure traces back to a published reference, and anything we could not verify stays out of the script."}
+  "description": "Invisium makes cinematic films about the most extraordinary possibilities in science, technology, consciousness, existence and the future of humanity.",
+  "footer_blurb": "Cinematic films about the most extraordinary possibilities in science, consciousness, existence and the future of humanity.",
+  "editorial_order": [
+    "about",
+    "method",
+    "standards",
+    "corrections",
+    "sources",
+    "contact"
   ],
-  "editorial_order": ["about", "method", "standards", "corrections", "sources", "contact"],
   "subjects": [
-    {"id": "physics", "name": "Physics", "blurb": "Waves, forces and energy: the rules every machine has to obey."},
-    {"id": "electronics", "name": "Electronics", "blurb": "How circuits turn voltages into information, and information back into motion."},
-    {"id": "computing", "name": "Computing", "blurb": "How data is measured, compressed, moved and rebuilt."},
-    {"id": "physiology", "name": "Human physiology", "blurb": "The biological machinery our technology is ultimately built for."},
-    {"id": "robotics", "name": "Robotics", "blurb": "Actuators, gears, balance and control: what it takes to make a machine move usefully."},
-    {"id": "energy", "name": "Energy & batteries", "blurb": "Where stored energy lives, how it moves, and what limits it."},
-    {"id": "ai", "name": "Artificial intelligence", "blurb": "How machines learn from data, and what they can and cannot yet do."},
-    {"id": "materials", "name": "Materials", "blurb": "The magnets, metals, polymers and crystals that make devices possible."},
-    {"id": "space", "name": "Space & future tech", "blurb": "Engineering at the edge: what is real, what is promised, and how to tell."}
+    {
+      "id": "physics",
+      "name": "Physics",
+      "blurb": "Waves, forces and energy: the rules every machine has to obey."
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "blurb": "How circuits turn voltages into information, and information back into motion."
+    },
+    {
+      "id": "computing",
+      "name": "Computing",
+      "blurb": "How data is measured, compressed, moved and rebuilt."
+    },
+    {
+      "id": "physiology",
+      "name": "Human physiology",
+      "blurb": "The biological machinery our technology is ultimately built for."
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics",
+      "blurb": "Actuators, gears, balance and control: what it takes to make a machine move usefully."
+    },
+    {
+      "id": "energy",
+      "name": "Energy & batteries",
+      "blurb": "Where stored energy lives, how it moves, and what limits it."
+    },
+    {
+      "id": "ai",
+      "name": "Artificial intelligence",
+      "blurb": "How machines learn from data, and what they can and cannot yet do."
+    },
+    {
+      "id": "materials",
+      "name": "Materials",
+      "blurb": "The magnets, metals, polymers and crystals that make devices possible."
+    },
+    {
+      "id": "space",
+      "name": "Space & future tech",
+      "blurb": "Engineering at the edge: what is real, what is promised, and how to tell."
+    }
   ],
-  "home_stills": [
-    {"image": "films/how-your-phone-plays-music/air", "alt": "Rows of glowing beads representing air, with a narrow band compressed together.", "label": "Physics", "caption": "Sound is a squeeze that travels. The air itself stays where it is.", "article": "sound-is-a-pressure-wave"},
-    {"image": "films/how-your-phone-plays-music/sampling", "alt": "A smooth glowing curve measured by evenly spaced vertical stems.", "label": "Electronics", "caption": "Measured tens of thousands of times a second, a wave becomes a list of numbers.", "article": "sampling-and-quantisation"},
-    {"image": "films/how-your-phone-plays-music/compression", "alt": "A landscape of tall translucent columns, with low columns dissolving away.", "label": "Computing", "caption": "Lossy music streaming keeps what you are likely to hear and discards much of the rest.", "article": "perceptual-audio-compression"},
-    {"image": "films/how-your-phone-plays-music/hair-cells", "alt": "Rows of rounded cells topped by bundles of upright stereocilia.", "label": "Human physiology", "caption": "Near the threshold of hearing, hair-cell bundles bend by about the width of an atom.", "article": "how-the-ear-hears"}
+  "flagship": "a-civilization-one-billion-years-ahead-of-us",
+  "hero": {
+    "image": "films/a-civilization-one-billion-years-ahead-of-us/swarm",
+    "alt": "A burning orange star seen past the dark curve of an immense machine, with countless collectors streaming across its face.",
+    "title": "Journeys to the edge of what is possible.",
+    "lede": "Invisium makes cinematic films about the largest questions we know how to ask: what intelligence could become, how far a civilization might reach, and what existence looks like at scales no one was ever meant to see."
+  },
+  "ages_heading": "One civilization, followed for a billion years.",
+  "ages_intro": "The film climbs the Kardashev scale, which ranks civilizations by the energy they command, and keeps climbing after the scale itself comes to an end.",
+  "ages": [
+    {
+      "year": "1,000 years",
+      "level": "Type I · Planetary",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/habitat",
+      "alt": "A vast cylindrical habitat, green with forest behind its windows, in orbit above the blue edge of a planet.",
+      "text": "A civilization commands the energy of its own world. Cities draw power from space, and forests grow in orbit."
+    },
+    {
+      "year": "1 million years",
+      "level": "Type II · Stellar",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/collectors",
+      "alt": "Rings and hexagonal plates the size of worlds drifting around a distant white star.",
+      "text": "Vast numbers of collectors surround its star, gathering light that once disappeared into the dark."
+    },
+    {
+      "year": "100 million years",
+      "level": "Type III · Galactic",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/network",
+      "alt": "Enormous dark machines suspended among the glowing spiral arms of a galaxy.",
+      "text": "Its machines stand among hundreds of billions of stars, in a galaxy so wide that a single message takes a hundred thousand years to cross it."
+    },
+    {
+      "year": "500 million years",
+      "level": "Beyond one galaxy",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/galaxies",
+      "alt": "Two spiral galaxies facing each other across black, empty space.",
+      "text": "The scale ends at the galaxy. The civilization continues, across an emptiness that light itself needs millions of years to cross."
+    },
+    {
+      "year": "1 billion years",
+      "level": "The ultimate frontier",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/horizon",
+      "alt": "A small dark sphere beside the immense glowing rim of a black hole.",
+      "text": "Power alone can no longer say what comes next. What remains is time, space, and the possibility of creating a new universe.",
+      "side": "right"
+    }
   ],
-  "upcoming": [
-    {"title": "Tesla's Optimus humanoid robot", "status": "In production", "subject": "robotics", "line": "What it would take for a humanoid robot to do useful work, and how to tell a demonstration from a job."},
-    {"title": "Inside a charging battery", "status": "In production", "subject": "energy", "line": "What actually moves inside a battery when you plug it in, and why charging fast is hard."},
-    {"title": "The engineering of touch", "status": "Planned", "subject": "physiology", "line": "How fingertips sense force, slip and texture, and why machines find it so difficult."},
-    {"title": "How a car sees with cameras", "status": "Planned", "subject": "ai", "line": "How a vehicle that relies on cameras turns pixels into a picture of the road."}
-  ]
+  "frontiers_heading": "The questions we follow",
+  "frontiers_intro": "Every Invisium film begins with a question large enough to get lost in. Some lead outward, past the last visible galaxy. Others lead down into the deep ocean and the quantum world, or inward, to consciousness itself.",
+  "frontiers": [
+    {
+      "k": "Intelligence",
+      "q": "What could a mind become once it no longer depends on a single body?",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/mind",
+      "alt": "A layered sphere of dark metal with one point of golden light burning at its center."
+    },
+    {
+      "k": "Time",
+      "q": "What happens to an hour at the edge of a black hole?",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/black-hole",
+      "alt": "A black hole wrapped in a thin blaze of golden light, circled by a chain of collectors."
+    },
+    {
+      "k": "Life elsewhere",
+      "q": "If another civilization were already out there, would we recognize it?",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/twin-worlds",
+      "alt": "Two living planets, one green and one rust red, close together in the dark."
+    },
+    {
+      "k": "Reality",
+      "q": "Could anyone living inside an artificial world ever discover the truth?",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/worlds",
+      "alt": "Rows of glass spheres, each holding a complete planet, receding into a dark hall."
+    },
+    {
+      "k": "The cosmos",
+      "q": "How much of the universe will remain forever beyond our reach?",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/web",
+      "alt": "The cosmic web: pale filaments of galaxies stretching across black space."
+    },
+    {
+      "k": "Existence",
+      "q": "Could a universe begin because someone chose to create it?",
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/universe",
+      "alt": "An entire universe of glowing filaments held inside a single dark sphere."
+    }
+  ],
+  "closing": {
+    "image": "films/a-civilization-one-billion-years-ahead-of-us/galaxy",
+    "alt": "A barred spiral galaxy glowing gold at its core and blue along its arms.",
+    "text": "The universe is nearly fourteen billion years old. Our civilization has existed for only the briefest moment of that time."
+  },
+  "earlier_heading": "Earlier films",
+  "earlier_intro": "Before we turned toward the cosmos, we went inside the machines of everyday life.",
+  "earlier": [
+    "storage",
+    "tesla-optimus-hardest-machine",
+    "battery",
+    "how-your-phone-plays-music"
+  ],
+  "external_films": {
+    "storage": {
+      "title": "How the HECK is Youtube Able to Store So Many Videos??",
+      "youtube_id": "ZINK9zW3I8Q",
+      "duration_s": 871,
+      "published": "2026-12-17",
+      "image": "films/youtube-storage/drive",
+      "alt": "An open hard drive with its polished platter and reading arm.",
+      "line": "A single video travels from our computer, through the drives and data centers that hold it, to the screen in your hand."
+    },
+    "battery": {
+      "title": "What Really Happens When You Charge Your Phone?",
+      "youtube_id": "nMOQDXJhgN4",
+      "duration_s": 918,
+      "published": "2026-12-14",
+      "image": "films/phone-battery/ion",
+      "alt": "One glowing lithium ion between dark layers of carbon atoms.",
+      "line": "A journey inside a lithium-ion battery, following one ion through the layers that store its energy and slowly wear out."
+    }
+  }
 }

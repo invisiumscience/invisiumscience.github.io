@@ -96,14 +96,14 @@ def load_films() -> list[dict]:
             f["chapters"] = [{"t": _secs(c["t"]), "title": c["title"]} for c in e["chapters"] if c.get("t") is not None]
         if e.get("status") == "published":
             f["status"] = "published"
-        elif e.get("status") and f.get("status") != "scheduled":
+        elif e.get("status") and f.get("status") != "scheduled" and not f.get("flagship"):
             films.pop(f["slug"])
-    return sorted(films.values(), key=lambda f: f.get("published", ""), reverse=True)
+    return sorted(films.values(), key=lambda f: (bool(f.get("flagship")), f.get("published", "")), reverse=True)
 
 
 def is_listed(f: dict) -> bool:
-    """Listed (home, documentaries index, sitemap) only once public on YouTube and given a card image."""
-    return bool(f.get("youtube_id")) and f.get("status") != "scheduled" and bool(f.get("card_image"))
+    """Listed (home, films index, sitemap) once public on YouTube and given a card image; the flagship film is listed at once."""
+    return bool(f.get("youtube_id") or f.get("flagship")) and f.get("status") != "scheduled" and bool(f.get("card_image"))
 
 
 ALL_FILMS = load_films()
@@ -143,14 +143,22 @@ def img_tag(R: str, base: str, alt: str, sizes: str = "100vw", eager: bool = Fal
             f'width="1600" height="900" alt="{esc(alt)}" {loading}>')
 
 
+def wide_img(R: str, base: str, alt: str, eager: bool = False) -> str:
+    """Full-bleed still with a 1920 px version."""
+    b = f"{R}static/img/{base}"
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<img src="{b}-1600.webp" srcset="{b}-800.webp 800w, {b}-1600.webp 1600w, {b}-1920.webp 1920w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" '
+            f'width="1920" height="1080" alt="{esc(alt)}" {loading}>')
+
+
 ARROW = '<span class="arr" aria-hidden="true">&rarr;</span>'
 
 
 def header(R: str, current: str) -> str:
-    items = [("documentaries/", "Documentaries"), ("encyclopedia/", "Encyclopedia"), ("interactive/", "Interactive"),
-             ("standards/", "Standards"), ("about/", "About")]
+    items = [("documentaries/", "Films"), ("#questions", "Questions"), ("about/", "About")]
     links = "".join(
         f'<a href="{R}{h}"{" aria-current=\"page\"" if current.startswith(h) else ""}>{t}</a>' for h, t in items)
+    links += f'<a class="nav-yt" href="{SITE["youtube_url"]}" rel="noopener">YouTube</a>'
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="{R}" aria-label="Invisium home"><img class="brand-mark" src="{R}static/img/brand/disc-96.png" width="34" height="34" alt=""><span class="brand-word">INVISIUM</span></a>
@@ -161,7 +169,7 @@ def header(R: str, current: str) -> str:
 
 def footer(R: str) -> str:
     yt = SITE["youtube_url"]
-    subj = "".join(f'<li><a href="{R}encyclopedia/{s["id"]}/">{esc(s["name"])}</a></li>' for s in SITE["subjects"] if subject_articles(s["id"]))
+    pages = "".join(f'<li><a href="{R}{s}/">{esc(PAGES[s][0]["title"])}</a></li>' for s in SITE["editorial_order"])
     return f"""<footer class="site-footer"><div class="wrap">
   <div class="foot-grid">
     <div>
@@ -170,20 +178,15 @@ def footer(R: str) -> str:
       <p style="font-size:.92rem;max-width:26em">{esc(SITE["footer_blurb"])}</p>
     </div>
     <div><h4>Watch</h4><ul>
-      <li><a href="{R}documentaries/">Documentaries</a></li>
-      <li><a href="{yt}" rel="noopener">YouTube channel</a></li>
+      <li><a href="{R}documentaries/">Films</a></li>
+      <li><a href="{yt}" rel="noopener">YouTube channel</a></li></ul></div>
+    <div><h4>Library</h4><ul>
+      <li><a href="{R}encyclopedia/">Encyclopedia</a></li>
       <li><a href="{R}interactive/">Interactive science</a></li></ul></div>
-    <div><h4>Encyclopedia</h4><ul>{subj}<li><a href="{R}encyclopedia/">All subjects</a></li></ul></div>
     <div><h4>Invisium</h4><ul>
-      <li><a href="{R}about/">Mission</a></li>
-      <li><a href="{R}method/">Research method</a></li>
-      <li><a href="{R}standards/">Editorial standards</a></li>
-      <li><a href="{R}corrections/">Corrections</a></li>
-      <li><a href="{R}sources/">Sources &amp; attribution</a></li>
-      <li><a href="{R}contact/">Contact</a></li></ul></div>
+{pages}</ul></div>
   </div>
-  <div class="foot-base"><span>&copy; {date.today().year} Invisium. Independent science &amp; technology publication.</span>
-  <span>Illustrations are labeled where they show a generic or simplified mechanism. <a href="{R}standards/">How we label</a>.</span></div>
+  <div class="foot-base"><span>&copy; {date.today().year} Invisium</span></div>
 </div></footer>"""
 
 
@@ -192,7 +195,7 @@ def layout(path: str, title: str, desc: str, body: str, *, og_image: str | None 
     R = rel(path)
     url = f"{BASE}/{path}"
     full_title = title if title.startswith("Invisium") else f"{title} · Invisium"
-    og = og_image or f"{BASE}/static/img/films/how-your-phone-plays-music/speaker-og.jpg"
+    og = og_image or f"{BASE}/static/img/films/{SITE['flagship']}/swarm-og.jpg"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     doc = f"""<!DOCTYPE html>
 <html lang="en-US" class="no-js">
@@ -266,7 +269,8 @@ def iso_dur(s: int) -> str:
 
 def human_date(d: str) -> str:
     y, m, dd = d.split("-")
-    return f"{int(dd)} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(m) - 1]} {y}"
+    month = ['January','February','March','April','May','June','July','August','September','October','November','December'][int(m) - 1]
+    return f"{month} {int(dd)}, {y}"
 
 
 def subject_articles(sid: str):
@@ -281,17 +285,24 @@ def article_card(m: dict, R: str) -> str:
 
 
 def film_card(f: dict, R: str) -> str:
-    return f"""<a class="card reveal" href="{R}documentaries/{f['slug']}/"><div class="media">{img_tag(R, f['card_image'], f['card_image_alt'], '(max-width:620px) 100vw, 50vw')}</div>
-<div class="body"><span class="tag">Documentary · {fmt_dur(f['duration_s'])}</span><h3>{esc(f['title'])}</h3><p>{esc(f['premise'])}</p></div></a>"""
+    return f"""<a class="film reveal" href="{R}documentaries/{f['slug']}/"><div class="media">{img_tag(R, f['card_image'], f['card_image_alt'], '(max-width:620px) 100vw, 50vw')}</div>
+<h3>{esc(f['title'])}</h3><p>{esc(f['summary'] if f.get('flagship') else f['premise'])}</p><span class="when">{fmt_dur(f['duration_s'])}</span></a>"""
 
 
-def upcoming_cards() -> str:
-    out = []
-    for u in SITE["upcoming"]:
-        planned = u["status"].lower() == "planned"
-        out.append(f"""<div class="card upcoming reveal"><div class="status"><span class="dot{' planned' if planned else ''}" aria-hidden="true"></span>{esc(u['status'])}</div>
-<h3>{esc(u['title'])}</h3><p>{esc(u['line'])}</p><div class="foot"><span class="tag dim">{esc(SUBJECTS[u['subject']]['name'])}</span></div></div>""")
-    return "".join(out)
+def external_card(x: dict, R: str) -> str:
+    return f"""<a class="film reveal" href="https://www.youtube.com/watch?v={x['youtube_id']}" rel="noopener"><div class="media">{img_tag(R, x['image'], x['alt'], '(max-width:620px) 100vw, 50vw')}</div>
+<h3>{esc(x['title'])}</h3><p>{esc(x['line'])}</p><span class="when">{fmt_dur(x['duration_s'])} · Watch on YouTube</span></a>"""
+
+
+def earlier_cards(R: str, skip: str = "") -> str:
+    ext = SITE["external_films"]
+    return "".join(external_card(ext[k], R) if k in ext else film_card(FILM_BY[k], R) for k in SITE["earlier"] if k != skip)
+
+
+def poster(f: dict, R: str, eager: bool = False) -> str:
+    b = f"{R}static/img/{f['thumbnail']}"
+    return (f'<img src="{b}-1280.webp" srcset="{b}-640.webp 640w, {b}-1280.webp 1280w" sizes="(max-width:1240px) 100vw, 1180px" width="1280" height="720" '
+            f'alt="{esc(f["thumbnail_alt"])}" {"fetchpriority=\"high\"" if eager else "loading=\"lazy\""}>')
 
 
 def demo_card(d: dict, R: str) -> str:
@@ -302,86 +313,61 @@ def demo_card(d: dict, R: str) -> str:
 # ------------------------------------------------------------------ pages
 def build_home() -> None:
     R = rel("")
-    f = FILMS[0]
-    stills = "".join(f"""<figure class="still reveal"><a href="{R}{art_path(ART_BY[s['article']][0])}">{img_tag(R, s['image'], s['alt'], '(max-width:620px) 100vw, 25vw')}</a>
-<figcaption><span class="mono">{esc(s['label'])}</span>{esc(s['caption'])}</figcaption></figure>""" for s in SITE["home_stills"])
-    subjects = []
-    for i, s in enumerate(SITE["subjects"], 1):
-        n = len(subject_articles(s["id"]))
-        if n:
-            subjects.append(f"""<a class="card subject reveal" href="{R}encyclopedia/{s['id']}/"><div><span class="n">{i:02d}</span><h3>{esc(s['name'])}</h3><p>{esc(s['blurb'])}</p></div>
-<span class="count">{n} {'entry' if n == 1 else 'entries'}</span></a>""")
-    pillars = "".join(f"""<div class="pillar reveal"><span class="kicker">{esc(p['k'])}</span><h3>{esc(p['t'])}</h3><p>{esc(p['d'])}</p></div>""" for p in SITE["pillars"])
+    f = FILM_BY[SITE["flagship"]]
+    h, c = SITE["hero"], SITE["closing"]
+    page = f"{R}documentaries/{f['slug']}/"
+    cta = "Watch the new film" if f.get("youtube_id") else "Discover the new film"
+    ages = "".join(f"""<article class="age{' age-right' if a.get('side') == 'right' else ''}">{wide_img(R, a['image'], a['alt'])}
+<div class="wrap"><div class="age-text"><h3 class="card-title">{esc(a['year'])}</h3><hr class="title-rule"><p class="card-sub">{esc(a['level'])}</p><p>{esc(a['text'])}</p></div></div></article>""" for a in SITE["ages"])
+    questions = "".join(f"""<figure class="question reveal">{img_tag(R, q['image'], q['alt'], '(max-width:760px) 100vw, 50vw')}
+<figcaption><span>{esc(q['k'])}</span><p>{esc(q['q'])}</p></figcaption></figure>""" for q in SITE["frontiers"])
     body = f"""
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-media">{img_tag(R, SITE['hero_image'], SITE['hero_alt'], eager=True)}</div>
-  <div class="scanline" aria-hidden="true"></div>
+  <div class="hero-media">{wide_img(R, h['image'], h['alt'], eager=True)}</div>
   <div class="wrap">
-    <span class="kicker">Science &amp; technology documentaries</span>
-    <h1 id="hero-title">Making the <em>invisible</em> visible.</h1>
-    <p class="lede">{esc(SITE['hero_lede'])}</p>
-    <div class="cta-row"><a class="btn btn-gold" href="{R}documentaries/{f['slug']}/">Watch the latest documentary {ARROW}</a>
-    <a class="btn btn-line" href="{R}encyclopedia/">Explore the encyclopedia</a></div>
+    <h1 id="hero-title">{esc(h['title'])}</h1>
+    <p class="lede">{esc(h['lede'])}</p>
+    <div class="cta-row"><a class="btn btn-gold" href="{page}">{cta} {ARROW}</a></div>
   </div>
 </section>
 
-<section class="block" aria-labelledby="latest">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="kicker idx">01 · Latest documentary</span><h2 id="latest">{esc(f['title'])}</h2></div><a class="link-more" href="{R}documentaries/">All documentaries &rarr;</a></div>
-    <div class="feature reveal">
-      <a class="feature-media" href="{R}documentaries/{f['slug']}/" aria-label="{esc(f['title'])}">{img_tag(R, f['feature_image'], f['feature_image_alt'], '(max-width:860px) 100vw, 58vw')}</a>
-      <div>
-        <div class="meta-row"><span><b>{human_date(f['published'])}</b></span><span>{fmt_dur(f['duration_s'])}</span><span>{len(f['chapters'])} chapters</span></div>
-        <p class="lede" style="font-size:1.12rem">{esc(f['premise'])}</p>
-        <p>{esc(f['summary'])}</p>
-        <div class="cta-row"><a class="btn btn-line" href="{R}documentaries/{f['slug']}/">Chapters, discoveries &amp; sources {ARROW}</a></div>
-      </div>
+<section class="block" aria-labelledby="new-film">
+  <div class="wrap feature">
+    <a class="feature-media" href="{page}" aria-label="{esc(f['title'])}">{poster(f, R)}</a>
+    <div>
+      <p class="card-sub">The new film</p>
+      <h2 id="new-film">{esc(f['title'])}</h2>
+      <p>{esc(f['premise'])}</p>
+      <div class="cta-row"><a class="btn btn-line" href="{page}">Enter the film {ARROW}</a></div>
     </div>
   </div>
 </section>
 
-<section class="block" aria-labelledby="inside">
+<section class="ages" aria-labelledby="ages">
+  <div class="wrap ages-head"><h2 id="ages">{esc(SITE['ages_heading'])}</h2><p class="lede">{esc(SITE['ages_intro'])}</p></div>
+  {ages}
+</section>
+
+<section class="block questions-sec" id="questions" aria-labelledby="questions-title">
   <div class="wrap">
-    <div class="sec-head"><div><span class="kicker idx">02 · Inside the film</span><h2 id="inside">Every frame is an argument about what is really there.</h2>
-    <p>Our engineering visualizations slow time down by factors of millions and magnify motion that is smaller than an atom. Each links to the encyclopedia entry that explains it properly.</p></div></div>
-    <div class="grid g4">{stills}</div>
+    <div class="intro"><h2 id="questions-title">{esc(SITE['frontiers_heading'])}</h2><p class="lede">{esc(SITE['frontiers_intro'])}</p></div>
+    <div class="questions">{questions}</div>
   </div>
 </section>
 
-<section class="block" aria-labelledby="subjects">
+<section class="block" aria-labelledby="earlier">
   <div class="wrap">
-    <div class="sec-head"><div><span class="kicker idx">03 · Encyclopedia</span><h2 id="subjects">Explanations that go one layer deeper.</h2>
-    <p>Substantial entries, each tied to a documentary and its sources. We add a subject only when we have something worth reading in it.</p></div><a class="link-more" href="{R}encyclopedia/">All subjects &rarr;</a></div>
-    <div class="grid g4">{''.join(subjects)}</div>
+    <div class="sec-head"><div><h2 id="earlier">{esc(SITE['earlier_heading'])}</h2><p>{esc(SITE['earlier_intro'])}</p></div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
+    <div class="grid g4">{earlier_cards(R)}</div>
   </div>
 </section>
 
-<section class="block" aria-labelledby="interactive">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="kicker idx">04 · Interactive science</span><h2 id="interactive">Change one thing. Watch what it costs.</h2>
-    <p>Small, honest simulations you can run in the browser. They model the principle, not any company's product.</p></div><a class="link-more" href="{R}interactive/">All demos &rarr;</a></div>
-    <div class="grid g2">{''.join(demo_card(d, R) for d in DEMOS)}</div>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="next">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="kicker idx">05 · In production</span><h2 id="next">What we are investigating next.</h2>
-    <p>Films are announced here when work begins. Release dates are published only when they are certain.</p></div></div>
-    <div class="grid g4">{upcoming_cards()}</div>
-  </div>
-</section>
-
-<section class="block band" aria-labelledby="mission">
-  <div class="wrap">
-    <span class="kicker">06 · Why Invisium exists</span>
-    <p class="statement reveal" id="mission" style="margin-top:22px">{SITE['mission_statement']}</p>
-    <div class="grid g3 pillars">{pillars}</div>
-    <div class="cta-row" style="margin-top:40px"><a class="btn btn-line" href="{R}about/">Our mission {ARROW}</a><a class="btn btn-line" href="{R}standards/">Editorial standards {ARROW}</a></div>
-  </div>
+<section class="closing">{wide_img(R, c['image'], c['alt'])}
+  <div class="wrap"><p class="statement">{esc(c['text'])}</p>
+  <div class="cta-row"><a class="btn btn-line" href="{SITE['youtube_url']}" rel="noopener">Invisium on YouTube {ARROW}</a></div></div>
 </section>"""
     web = {"@context": "https://schema.org", "@type": "WebSite", "name": "Invisium", "url": BASE + "/", "description": SITE["description"]}
-    layout("", "Invisium · Making the invisible visible", SITE["description"], body, jsonld=[org_ld(), web], priority="1.0")
+    layout("", "Invisium · Journeys to the edge of what is possible", SITE["description"], body, jsonld=[org_ld(), web], priority="1.0")
 
 
 def build_film(f: dict) -> None:
@@ -394,9 +380,9 @@ def build_film(f: dict) -> None:
         chapter_note = "Chapter links open the film on YouTube at that point."
     else:
         chapters = "".join(f'<li><span class="ch"><time>{fmt_dur(c["t"])}</time><span>{esc(c["title"])}</span></span></li>' for c in f["chapters"])
-        chapter_note = "Chapter links will open the film on YouTube once it is public."
+        chapter_note = ""
     paras = "".join(f"<p>{esc(p)}</p>" for p in f["description"])
-    items = [("Home", ""), ("Documentaries", "documentaries/"), (f["title"], path)]
+    items = [("Home", ""), ("Films", "documentaries/"), (f["title"], path)]
 
     if yt and f.get("thumbnail"):
         player = f"""<div class="player">
@@ -410,16 +396,24 @@ def build_film(f: dict) -> None:
         player = f"""<div class="player premiere"><button type="button" data-yt="{yt}" data-title="{esc(f['title'])}" aria-label="Play “{esc(f['title'])}” (loads the YouTube player)">
       <span class="premiere-title">{esc(f['title'])}</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#F6DC9C"/></svg></span></button>
     <p class="consent">Pressing play loads the video from YouTube (privacy-enhanced mode). <a href="{watch}" rel="noopener">Watch on YouTube</a> instead.</p></div>"""
+    elif f.get("flagship"):   # no YouTube id yet: the owner's thumbnail links to the channel; set youtube_id in data/episodes.json to embed the film
+        player = f"""<a class="player" data-video-slot="{esc(f['slug'])}" href="{SITE['youtube_url']}" rel="noopener" aria-label="Invisium on YouTube">{poster(f, R, eager=True)}</a>
+  <p class="slot-note">Our films are released on <a href="{SITE['youtube_url']}" rel="noopener">the Invisium YouTube channel</a>.</p>"""
     else:
         player = f"""<div class="player premiere" id="video" data-video-slot="{esc(f['slug'])}">
     <div class="premiere-card"><span class="kicker">Premiere</span><p class="premiere-title">{esc(f['title'])}</p>
     <p>{esc(f.get('premiere', 'The film will appear here once it is public on YouTube.'))}</p>
     <p><a href="{SITE['youtube_url']}" rel="noopener">Invisium on YouTube</a></p></div></div>"""
 
-    meta = [f"<span><b>{'Published ' + human_date(f['published']) if f.get('published') and yt else 'Premieres ' + esc(f.get('premiere_short', 'soon'))}</b></span>",
-            f"<span>{fmt_dur(f['duration_s'])}</span>", f"<span>{esc(SUBJECTS[f['subject']]['name'])}</span>", f"<span>{len(f['chapters'])} chapters</span>"]
+    meta = ([f"<span>{human_date(f['published'])}</span>"] if f.get("published") and yt else []) + [f"<span>{fmt_dur(f['duration_s'])}</span>", f"<span>{len(f['chapters'])} chapters</span>"]
 
     sections = []
+    if f.get("gallery"):
+        g_items = "".join(f"""<figure class="still reveal">{img_tag(R, g['image'], g['alt'], '(max-width:760px) 100vw, 60vw')}<figcaption>{esc(g['caption'])}</figcaption></figure>""" for g in f["gallery"])
+        sections.append(f"""<section class="block"><div class="wrap"><div class="intro"><h2>{esc(f['gallery_heading'])}</h2></div><div class="scenes">{g_items}</div></div></section>""")
+    if f.get("ideas"):
+        ideas = "".join(f'<div class="idea"><dt>{esc(d["name"])}</dt><dd>{esc(d["text"])}</dd></div>' for d in f["ideas"])
+        sections.append(f"""<section class="block"><div class="wrap"><div class="intro"><h2>{esc(f['ideas_heading'])}</h2><p class="lede">{esc(f['ideas_intro'])}</p></div><dl class="ideas">{ideas}</dl></div></section>""")
     if f.get("discoveries"):
         disc = "".join(f"""<div class="discovery reveal"><div class="fig">{esc(d['figure'])}<small>{esc(d['unit'])}</small></div>
 <div><h3>{esc(d['title'])}</h3><p>{esc(d['text'])}</p></div></div>""" for d in f["discoveries"])
@@ -463,6 +457,17 @@ def build_film(f: dict) -> None:
   <div class="credit-grid">{cg}</div>
 </div></section>"""
 
+    if f["sources"]:
+        sources_block = f"""<section class="block" id="sources"><div class="wrap two-col">
+  <div><span class="kicker">Sources</span><h2 style="margin-top:14px">{esc(f.get('sources_heading', 'Where every number comes from.'))}</h2>
+  <p>{esc(f.get('sources_intro', 'The research file behind the script names a source for each figure. These are the published references it relied on.'))} <a href="{R}method/">How we research and check</a>.</p>
+  {groups}</div>
+  <div><span class="kicker">Credits &amp; disclosure</span><ul class="src-list" style="margin-top:18px">{credits}</ul>
+  <div class="note signal" style="margin-top:28px"><p>{esc(f['disclosure'])}</p></div></div>
+</div></section>"""
+    else:
+        sources_block = f"""<section class="block"><div class="wrap"><div class="intro"><h2>Credits</h2></div><ul class="src-list credits">{credits}</ul></div></section>"""
+
     related_art = "".join(article_card(ART_BY[a][0], R) for a in f.get("related_articles", []) if a in ART_BY)
     body = f"""
 <section class="film-hero"><div class="wrap">
@@ -482,22 +487,16 @@ def build_film(f: dict) -> None:
   <div>
     <span class="kicker">Chapters</span>
     <ol class="chapters" style="margin-top:18px">{chapters}</ol>
-    <p class="mono" style="margin-top:14px;font-size:.68rem">{chapter_note}</p>
+    {f'<p class="fine">{chapter_note}</p>' if chapter_note else ''}
   </div>
 </div></section>
 {''.join(sections)}
-<section class="block" id="sources"><div class="wrap two-col">
-  <div><span class="kicker">Sources</span><h2 style="margin-top:14px">{esc(f.get('sources_heading', 'Where every number comes from.'))}</h2>
-  <p>{esc(f.get('sources_intro', 'The research file behind the script names a source for each figure. These are the published references it relied on.'))} <a href="{R}method/">How we research and check</a>.</p>
-  {groups}</div>
-  <div><span class="kicker">Credits &amp; disclosure</span><ul class="src-list" style="margin-top:18px">{credits}</ul>
-  <div class="note signal" style="margin-top:28px"><p>{esc(f['disclosure'])}</p></div></div>
-</div></section>
+{sources_block}
 {credit_block}
 <section class="block"><div class="wrap">
   {f'<div class="sec-head"><div><span class="kicker idx">Go deeper</span><h2>Encyclopedia entries from this film.</h2></div><a class="link-more" href="{R}encyclopedia/">All entries &rarr;</a></div><div class="grid g3" style="margin-bottom:80px">{related_art}</div>' if related_art else ''}
-  <div class="sec-head"><div><span class="kicker idx">Next from Invisium</span><h2>In production.</h2></div></div>
-  <div class="grid g4">{upcoming_cards()}</div>
+  <div class="sec-head"><div><h2>{'Earlier films' if f.get('flagship') else 'More films'}</h2></div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
+  <div class="grid {'g4' if f.get('flagship') else 'g3'}">{'' if f.get('flagship') else film_card(FILM_BY[SITE['flagship']], R)}{earlier_cards(R, f['slug']) if f.get('flagship') else ''.join([external_card(SITE['external_films'][k], R) for k in ('storage', 'battery')])}</div>
 </div></section>"""
     jsonld = [crumbs_ld(items)]
     if yt:
@@ -517,18 +516,23 @@ def build_film(f: dict) -> None:
 def build_films_index() -> None:
     path = "documentaries/"
     R = rel(path)
-    items = [("Home", ""), ("Documentaries", path)]
-    body = f"""<section class="page-head"><div class="wrap">{crumbs_html(R, items)}<h1>Documentaries</h1>
-<p class="lede">Long-form films about the hidden mechanisms inside everyday technology. Each one has a page here with its chapters, key discoveries, the illustrations we built, and every source.</p></div></section>
+    items = [("Home", ""), ("Films", path)]
+    f = FILM_BY[SITE["flagship"]]
+    page = f"{R}documentaries/{f['slug']}/"
+    body = f"""<section class="page-head"><div class="wrap">{crumbs_html(R, items)}<h1>Films</h1>
+<p class="lede">Each film takes one immense question and follows it as far as imagination and physics will carry it.</p></div></section>
+<section class="block"><div class="wrap feature">
+<a class="feature-media" href="{page}" aria-label="{esc(f['title'])}">{poster(f, R, eager=True)}</a>
+<div><p class="card-sub">The new film</p><h2>{esc(f['title'])}</h2><p>{esc(f['summary'])}</p><p>{esc(f['description'][-1])}</p>
+<div class="cta-row"><a class="btn btn-gold" href="{page}">Enter the film {ARROW}</a></div></div>
+</div></section>
 <section class="block"><div class="wrap">
-<div class="sec-head"><div><span class="kicker idx">Published</span><h2>Watch now</h2></div><a class="link-more" href="{SITE['youtube_url']}" rel="noopener">YouTube channel &rarr;</a></div>
-<div class="grid g2">{''.join(film_card(f, R) for f in FILMS)}</div>
-<div class="sec-head" style="margin-top:96px"><div><span class="kicker idx">In production</span><h2>Coming from Invisium</h2><p>We name a release date only when it is certain. Until a film is published it has no page and no footage here.</p></div></div>
-<div class="grid g4">{upcoming_cards()}</div>
+<div class="sec-head"><div><h2>{esc(SITE['earlier_heading'])}</h2><p>{esc(SITE['earlier_intro'])}</p></div><a class="link-more" href="{SITE['youtube_url']}" rel="noopener">YouTube channel &rarr;</a></div>
+<div class="grid g2 films-2">{earlier_cards(R)}</div>
 </div></section>"""
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "url": f"{BASE}/documentaries/{f['slug']}/"} for i, f in enumerate(FILMS)]}
-    layout(path, "Documentaries", "Invisium's published science and technology documentaries, with chapters, discoveries and sources.", body,
+        {"@type": "ListItem", "position": i + 1, "url": f"{BASE}/documentaries/{x['slug']}/"} for i, x in enumerate(FILMS)]}
+    layout(path, "Films", "Cinematic films from Invisium, from a civilization a billion years ahead of us to the hidden machinery of everyday life.", body,
            jsonld=[lst, crumbs_ld(items)], priority="0.8")
 
 
@@ -545,11 +549,10 @@ def build_encyclopedia() -> None:
         else:
             empty.append(f'<div class="card subject empty"><div><span class="n">{i:02d}</span><h3>{esc(s["name"])}</h3><p>{esc(s["blurb"])}</p></div><span class="count">First entries in preparation</span></div>')
     body = f"""<section class="page-head"><div class="wrap">{crumbs_html(R, items)}<h1>The Invisium encyclopedia</h1>
-<p class="lede">Clear, sourced explanations of the science behind our documentaries. Every entry says what is established, what is simplified, and where the numbers come from.</p></div></section>
+<p class="lede">Written companions to our earlier films, each with its own sources: how sound travels, how a battery stores energy, how a robot keeps its balance.</p></div></section>
 <section class="block"><div class="wrap">{''.join(blocks)}
-<div class="sec-head"><div><span class="kicker idx">Subjects in preparation</span><h2>More subjects as our films reach them.</h2><p>We would rather publish a few strong entries than many thin ones. These subjects open when there is something substantial to say.</p></div></div>
-<div class="grid g3">{''.join(empty)}</div></div></section>"""
-    layout(path, "Encyclopedia", "Sourced explanations of physics, electronics, computing, robotics, energy and human physiology, tied to Invisium documentaries.",
+</div></section>"""
+    layout(path, "Encyclopedia", "Sourced explanations of physics, electronics, computing, robotics, energy and human physiology, written alongside Invisium films.",
            body, jsonld=[crumbs_ld(items)], priority="0.8")
     for s in SITE["subjects"]:
         arts = subject_articles(s["id"])
@@ -575,7 +578,7 @@ def build_article(m: dict, body_html: str) -> None:
     aside = []
     if film:
         aside.append(f"""<a class="card" href="{R}documentaries/{film['slug']}/"><div class="media">{img_tag(R, film['card_image'], film['card_image_alt'], '300px')}</div>
-<div class="body"><span class="tag">From the documentary</span><h3>{esc(film['title'])}</h3></div></a>""")
+<div class="body"><span class="tag">From the film</span><h3>{esc(film['title'])}</h3></div></a>""")
     if m.get("demo") in DEMO_BY:
         d = DEMO_BY[m["demo"]]
         aside.append(f"""<a class="card" href="{R}interactive/{d['slug']}/"><div class="body"><span class="tag signal">Try it</span><h3>{esc(d['title'])}</h3><p>{esc(d['summary'])}</p></div></a>""")
@@ -611,7 +614,7 @@ def build_demos() -> None:
     body = f"""<section class="page-head"><div class="wrap">{crumbs_html(R, items)}<h1>Interactive science</h1>
 <p class="lede">Lightweight simulations that run in your browser. Each one models a principle from our films and encyclopedia; none of them represents a particular company's design.</p></div></section>
 <section class="block"><div class="wrap"><div class="grid g2">{''.join(demo_card(d, R) for d in DEMOS)}</div>
-<p class="mono" style="margin-top:40px">More demos are added as our films reach their subjects.</p></div></section>"""
+</div></section>"""
     layout(path, "Interactive science", "Browser simulations of gear ratios, battery chemistry and more, from Invisium.", body, jsonld=[crumbs_ld(items)], priority="0.7")
     for d in DEMOS:
         p = f"interactive/{d['slug']}/"
@@ -645,8 +648,8 @@ def build_pages() -> None:
 
 
 def build_404() -> None:
-    body = """<section class="page-head" style="border:0;min-height:60vh"><div class="wrap"><span class="kicker">404</span><h1>Nothing to see here. Literally.</h1>
-<p class="lede">That page doesn't exist, or it has moved.</p><div class="cta-row"><a class="btn btn-gold" href="{root}">Back to Invisium</a><a class="btn btn-line" href="{root}encyclopedia/">Encyclopedia</a></div></div></section>"""
+    body = """<section class="page-head" style="border:0;min-height:60vh"><div class="wrap"><span class="kicker">404</span><h1>There is nothing here to see.</h1>
+<p class="lede">That page doesn't exist, or it has moved.</p><div class="cta-row"><a class="btn btn-gold" href="{root}">Back to Invisium</a><a class="btn btn-line" href="{root}documentaries/">Films</a></div></div></section>"""
     # GitHub Pages serves 404.html from any depth, so this page uses absolute project paths.
     global rel
     saved = rel

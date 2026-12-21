@@ -1,0 +1,154 @@
+{
+  "slug": "a-civilization-one-billion-years-ahead-of-us",
+  "title": "A Civilization One Billion Years Ahead of Us",
+  "status": "upcoming",
+  "flagship": true,
+  "duration_s": 931,
+  "subject": "space",
+  "headline": "What does intelligence build when it has that much time?",
+  "premise": "The universe is nearly fourteen billion years old, and our civilization has existed for only the briefest moment of that time. This film explores what intelligence could build if it kept advancing for a billion years.",
+  "summary": "From commanding the energy of a single planet to harnessing stars, galaxies and space-time itself, we climb the Kardashev scale to its most extraordinary limits.",
+  "description": [
+    "Every city, every power station and every satellite we have ever built exists on or around a single, very small world. We have split the atom and photographed black holes, yet on the scale of the universe these achievements barely register.",
+    "The film follows one civilization as it leaves that beginning behind. It gathers the light of its star, learns to steer the star itself, spreads across a galaxy, and finally arrives at a frontier where greater power can no longer tell it what to do next.",
+    "What would a civilization one billion years ahead of us look like, and would we even recognize it?"
+  ],
+  "chapters": [
+    {
+      "t": 0,
+      "title": "One small world"
+    },
+    {
+      "t": 48,
+      "title": "The Kardashev scale"
+    },
+    {
+      "t": 78,
+      "title": "1,000 years: a planetary civilization"
+    },
+    {
+      "t": 154,
+      "title": "1 million years: a stellar civilization"
+    },
+    {
+      "t": 348,
+      "title": "100 million years: a galactic civilization"
+    },
+    {
+      "t": 520,
+      "title": "500 million years: beyond one galaxy"
+    },
+    {
+      "t": 616,
+      "title": "1 billion years: the ultimate frontier"
+    },
+    {
+      "t": 640,
+      "title": "Bending time"
+    },
+    {
+      "t": 707,
+      "title": "Wormholes"
+    },
+    {
+      "t": 741,
+      "title": "Artificial worlds"
+    },
+    {
+      "t": 791,
+      "title": "Creating a new universe"
+    },
+    {
+      "t": 822,
+      "title": "Would we recognize them?"
+    }
+  ],
+  "gallery_heading": "Scenes from the journey",
+  "gallery": [
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/array",
+      "alt": "A hexagonal solar array wider than a city, above the clouds of a planet.",
+      "caption": "An orbital array, in sunlight that no longer sets"
+    },
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/inner-world",
+      "alt": "An ocean and coastline curving upward until the land closes overhead.",
+      "caption": "The inside of a world that was built, not found"
+    },
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/star-lifting",
+      "alt": "A stream of burning matter drawn from a star into a colossal machine.",
+      "caption": "Drawing material from a living star"
+    },
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/stellar-engine",
+      "alt": "A star with its planets, trailing a long pale exhaust.",
+      "caption": "A star set on a new course, its planets following"
+    },
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/disk",
+      "alt": "A black hole seen from above, ringed by collectors.",
+      "caption": "Collectors around a black hole"
+    },
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/node",
+      "alt": "Dark spherical machines against the golden heart of a galaxy.",
+      "caption": "Machines near the crowded heart of a galaxy"
+    },
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/wormhole",
+      "alt": "Two sheets of space-time joined by a narrow throat.",
+      "caption": "A tunnel between two distant regions of space-time"
+    },
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/worlds",
+      "alt": "Rows of glass spheres, each holding a planet.",
+      "caption": "Artificial worlds, each with a history of its own"
+    },
+    {
+      "image": "films/a-civilization-one-billion-years-ahead-of-us/universe",
+      "alt": "A universe of glowing filaments inside a single sphere.",
+      "caption": "A new universe"
+    }
+  ],
+  "ideas_heading": "The ideas behind the film",
+  "ideas_intro": "The journey is imagined. It begins with questions that astronomers and physicists have put to paper.",
+  "ideas": [
+    {
+      "name": "The Kardashev scale",
+      "text": "In 1964 the astronomer Nikolai Kardashev proposed ranking civilizations by the energy they command: that of a planet, a star or a galaxy. On a widely used extension of his scale, humanity stands at about 0.7."
+    },
+    {
+      "name": "The Dyson swarm",
+      "text": "In 1960 Freeman Dyson suggested that an advanced civilization might surround its star with structures that capture its light, and that the heat they release could be visible to us in the infrared."
+    },
+    {
+      "name": "Energy from a black hole",
+      "text": "A spinning black hole stores enormous energy in its rotation. Roger Penrose showed in 1969 that, in principle, part of it could be extracted from outside the event horizon."
+    },
+    {
+      "name": "Time dilation",
+      "text": "Clocks run more slowly in stronger gravity. The effect is measured on Earth every day, and near a black hole it becomes extreme."
+    },
+    {
+      "name": "Wormholes",
+      "text": "The equations of general relativity allow tunnels that join distant regions of space-time. No one has found one, and no one knows whether one could be built or kept open."
+    },
+    {
+      "name": "Baby universes",
+      "text": "Some cosmologists have asked whether a new region of space-time could be created and grow into a universe of its own. It is the most speculative idea in the film, and the reason the journey ends there."
+    }
+  ],
+  "sources": [],
+  "credits": [
+    "Research, storytelling and production by Invisium, with AI-assisted narration and visuals.",
+    "II ZW 96: ESA/Webb, NASA & CSA, L. Armus, A. Evans (CC BY 4.0).",
+    "Arp 220: NASA, ESA, CSA, K. Pontoppidan (STScI), A. Pagan (STScI) (CC BY 4.0).",
+    "Webb's First Deep Field: NASA, ESA, CSA, and STScI (CC BY 4.0)."
+  ],
+  "thumbnail": "films/a-civilization-one-billion-years-ahead-of-us/thumbnail",
+  "thumbnail_alt": "The words 1 Billion Years Ahead beside a blazing star enclosed by the bands of a colossal machine, with Earth small beside it.",
+  "card_image": "films/a-civilization-one-billion-years-ahead-of-us/swarm",
+  "card_image_alt": "A burning orange star seen past the dark curve of an immense machine, with countless collectors streaming across its face.",
+  "og_image": "films/a-civilization-one-billion-years-ahead-of-us/swarm-og.jpg"
+}

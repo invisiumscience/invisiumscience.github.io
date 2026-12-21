@@ -1,15 +1,14 @@
 <!--meta
-{"title": "Sources & attribution", "heading": "Sources and attribution", "summary": "Where our facts come from, how we credit footage, music and images, and how you may use our work."}
+{"title": "Sources & attribution", "heading": "Sources and attribution", "summary": "How we credit research, footage, music and images, and how you may use our work."}
 -->
-<h2>Factual sources</h2>
-<p>Each documentary page lists the published references behind its figures, and each encyclopedia entry ends with its own source list. Our <a href="{{root}}method/">research method</a> explains how sources are chosen and checked.</p>
+<h2>Research</h2>
+<p>Each film page names the ideas or the published references behind the film, and every encyclopedia entry ends with its own source list. <a href="{{root}}method/">How a film is made</a> describes the research behind them.</p>
 
 <h2>Footage, images and music</h2>
-<p>We use material only when we have the right to: public domain, openly licensed (such as Creative Commons licenses that permit commercial use), free commercial stock licenses, or material licensed to us. We do not rely on "fair use" for footage. Every asset in a film is recorded in that film's rights register with its license and source.</p>
-<p>Where a license requires attribution, we credit it on the film's page here, naming the work, its author and the license. When a license requires credit during a particular shot, we include it there as well.</p>
+<p>We use material only when we have the right to: public domain, openly licensed, or licensed to us. Where a license requires attribution, we name the work, its author and the license in the film's description or on its page here.</p>
 
 <h2>Our own visuals</h2>
-<p>Unless stated otherwise, the engineering visualizations, diagrams, interactive demos and text on this site are original work by Invisium. Frames from our films shown on this site are from published Invisium documentaries.</p>
+<p>Unless stated otherwise, the scenes, visualizations, interactive demos and text on this site were created by Invisium for our films.</p>
 
 <h2>Fonts and software</h2>
 <ul>

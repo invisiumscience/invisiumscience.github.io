@@ -2,6 +2,22 @@
   "_about": "Shared brand-sites contract (brand_sites.py apply updates status, youtube_id, published_at and chapters). Editorial content lives in content/films/<slug>.json.",
   "episodes": [
     {
+      "slug": "a-civilization-one-billion-years-ahead-of-us",
+      "title": "A Civilization One Billion Years Ahead of Us",
+      "status": "upcoming",
+      "youtube_id": null,
+      "published_at": null,
+      "chapters": []
+    },
+    {
+      "slug": "tesla-optimus-hardest-machine",
+      "title": "How Tesla's Optimus Robot Actually Works",
+      "status": "published",
+      "youtube_id": "lNh7owKPiXE",
+      "published_at": "2026-12-15",
+      "chapters": []
+    },
+    {
       "slug": "how-your-phone-plays-music",
       "title": "How Your Phone Plays Music",
       "status": "published",

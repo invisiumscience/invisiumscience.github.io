@@ -1,26 +1,16 @@
 <!--meta
-{"title": "Mission", "heading": "Making the invisible visible.", "schema": "AboutPage",
- "summary": "Invisium is an independent science and technology publication. We explain the hidden mechanisms inside everyday technology, carefully, and with the evidence on show."}
+{"title": "About", "heading": "Making the invisible visible.", "schema": "AboutPage", "summary": "Invisium is an independent film channel devoted to the most extraordinary possibilities in science, technology, consciousness, existence and the future of humanity."}
 -->
-<h2>Why Invisium exists</h2>
-<p>The most interesting parts of modern technology are almost impossible to see. A phone speaker's diaphragm moves less than a millimeter. Its amplifier can switch hundreds of thousands of times a second. Near the threshold of hearing, the projections atop a hair cell can bend by about an atom's width. Inside a rechargeable lithium-ion cell, moving lithium between electrode materials changes the chemical energy available to power your phone.</p>
-<p>Invisium exists to show those things: to slow them down, open them up and explain them in a way that is engaging to watch and accurate enough to trust.</p>
-
-<h2>What we make</h2>
-<ul>
-<li><strong>Documentaries.</strong> Long-form films that start from a real machine doing a real job and follow the physics and engineering underneath. They are published on <a href="https://www.youtube.com/@invisium" rel="noopener">our YouTube channel</a>, and each has a page here with its chapters, key discoveries and sources.</li>
-<li><strong>An encyclopedia.</strong> Substantial written explanations tied to our films. We publish a subject only when we have something worth reading in it.</li>
-<li><strong>Interactive science.</strong> Small simulations you can run in the browser, built to make one principle tangible.</li>
-</ul>
-
-<h2>What we believe</h2>
-<p><strong>Curiosity deserves accuracy.</strong> A good explanation should make you feel the wonder of a machine and leave you with facts you could defend.</p>
-<p><strong>Show the real thing first.</strong> Where real footage of a machine exists and can be licensed, we use it. Visualizations are there to show what a camera cannot, and we say so.</p>
-<p><strong>Separate what is known from what is drawn.</strong> When we illustrate a generic or simplified mechanism, we label it, and we never present it as a company's actual design. Our <a href="{{root}}standards/">editorial standards</a> explain how.</p>
-<p><strong>Be honest about uncertainty.</strong> Company claims are attributed. Predictions are called predictions. Numbers we could not verify stay out.</p>
-
+<h2>Why we make these films</h2>
+<p>Almost everything that exists lies outside human experience. The oldest light began its journey before there was an Earth to receive it. Whole worlds unfold in the darkness of the deep ocean, and matter follows rules at its smallest scales that no intuition prepared us for. The future is the least visible place of all, and it may hold more than everything that came before it.</p>
+<p>Invisium exists to travel there. Each film takes one immense question and follows it as far as imagination and physics will carry it, until the familiar world looks different on the way back.</p>
+<figure><img src="{{root}}static/img/films/a-civilization-one-billion-years-ahead-of-us/inner-world-1600.webp" srcset="{{root}}static/img/films/a-civilization-one-billion-years-ahead-of-us/inner-world-800.webp 800w, {{root}}static/img/films/a-civilization-one-billion-years-ahead-of-us/inner-world-1600.webp 1600w" sizes="(max-width:760px) 100vw, 720px" width="1600" height="900" alt="An ocean and coastline curving upward until the land closes overhead." loading="lazy"><figcaption>From <em>A Civilization One Billion Years Ahead of Us</em></figcaption></figure>
+<h2>Where the films go</h2>
+<p>Our subjects reach from the quantum world to the ultimate fate of the universe: civilizations millions of years older than ours, black holes and the nature of time, life beyond Earth, higher dimensions, consciousness, and what humanity may one day become.</p>
+<p>They are made to be experienced as journeys, with narration, music and imagery carrying the story together. One revelation opens the way to the next.</p>
+<h2>Science and imagination</h2>
+<p>Real science is where every journey starts. From there the films travel into theory and then into speculation, and the narration tells you when the ground changes beneath you. Our approach is described in <a href="{{root}}standards/">how we tell these stories</a>.</p>
 <h2>Independence</h2>
-<p>Invisium is independent. We are not affiliated with, sponsored by or endorsed by any of the companies whose technology we explain. If that ever changes for a specific film, through sponsorship or a supplied product, we will say so clearly at the start of that film and on its page here.</p>
-
-<h2>Get in touch</h2>
-<p>For corrections, see our <a href="{{root}}corrections/">corrections policy</a>. For business inquiries, see <a href="{{root}}contact/">contact</a>.</p>
+<p>Invisium is independent. No company or institution reviews our films before release, and any sponsorship would be disclosed in the film itself and on its page here.</p>
+<h2>Where to watch</h2>
+<p>Every film is released on <a href="https://www.youtube.com/@invisium" rel="noopener">our YouTube channel</a>. The comments there are also the best way to <a href="{{root}}contact/">reach us</a>.</p>
