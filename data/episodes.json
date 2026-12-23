@@ -2,6 +2,49 @@
   "_about": "Shared brand-sites contract (brand_sites.py apply updates status, youtube_id, published_at and chapters). Editorial content lives in content/films/<slug>.json.",
   "episodes": [
     {
+      "slug": "what-if-we-could-actually-time-travel",
+      "title": "What If We Could ACTUALLY Time Travel?",
+      "description": [
+        "Time feels like the one journey nobody can steer. Yet physics already allows a trip into the far future, and it has never quite ruled out the way back.",
+        "From two clocks that drift apart to a ship that crosses a thousand years in a single lifetime, and from wormholes to the party Stephen Hawking held for time travelers, we follow the laws of nature as far as they lead.",
+        "If the door to the past could be opened, what would be waiting on the other side?"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "A thousand years away"
+        },
+        {
+          "t": "0:42",
+          "title": "What if we could travel through time?"
+        },
+        {
+          "t": "0:54",
+          "title": "Into the future"
+        },
+        {
+          "t": "4:07",
+          "title": "At the edge of light speed"
+        },
+        {
+          "t": "9:17",
+          "title": "The road back"
+        },
+        {
+          "t": "12:29",
+          "title": "Changing history"
+        },
+        {
+          "t": "16:47",
+          "title": "Where is everybody?"
+        }
+      ],
+      "youtube_id": "kQn6m5l7nJs",
+      "published_at": "2026-12-23",
+      "auto": true,
+      "status": "published"
+    },
+    {
       "slug": "a-civilization-one-billion-years-ahead-of-us",
       "title": "What Could a Civilization 1 BILLION YEARS Ahead of Us Look Like?",
       "status": "published",
