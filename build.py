@@ -119,11 +119,22 @@ def is_listed(f: dict) -> bool:
     return bool(f.get("youtube_id") or f.get("flagship")) and f.get("status") != "scheduled" and bool(f.get("card_image") or f.get("from_video"))
 
 
+def featured(films: list[dict]) -> list[dict]:
+    """The films the site promotes: the three most-viewed, best first, from data/ranking.json (tools/new_videos.py keeps it).
+    Without a ranking, the newest three. Every other film keeps its page; it is just not listed or linked."""
+    rank_file = ROOT / "data" / "ranking.json"
+    if not rank_file.exists():
+        return films[:3]
+    by_id = {f.get("youtube_id"): f for f in films if f.get("youtube_id")}
+    return [by_id[i] for i in load_json(rank_file).get("top", []) if i in by_id][:3] or films[:1]
+
+
 ALL_FILMS = load_films()
-FILMS = [f for f in ALL_FILMS if is_listed(f)]
-STANDALONE = [f for f in ALL_FILMS if not is_listed(f)]   # e.g. a scheduled premiere: page live, not listed yet
+FILMS = featured([f for f in ALL_FILMS if is_listed(f)])  # promoted: home, films index, "more films"
+STANDALONE = [f for f in ALL_FILMS if f not in FILMS]     # pages that stay live without being promoted (a premiere, a film outside the three)
 FILM_BY = {f["slug"]: f for f in FILMS}
-LATEST = FILMS[0]                                         # newest first; a flagship film announced before its release counts as newest
+LATEST = FILMS[0]                                         # the film that leads the site: the most-viewed one
+NEWEST = LATEST is max(FILMS + [f for f in STANDALONE if is_listed(f)], key=lambda f: f.get("published") or "")
 ARTICLES = sorted((load_doc(p) for p in (CONTENT / "encyclopedia").glob("*.inc")), key=lambda a: (a[0].get("order", 99), a[0]["title"]))
 ART_BY = {m["slug"]: (m, b) for m, b in ARTICLES}
 PAGES = {p.stem: load_doc(p) for p in sorted((CONTENT / "pages").glob("*.inc"), key=lambda p: p.name)}
@@ -311,11 +322,18 @@ def external_card(x: dict, R: str) -> str:
 
 
 def earlier_cards(R: str, skip: str = "", most: int | None = None) -> str:
-    """Every film but the latest (and `skip`), newest first: films newer than the written list, then that list."""
-    ext = SITE["external_films"]
-    keys = [f["slug"] for f in FILMS if f is not LATEST and f["slug"] not in SITE["earlier"]] + [k for k in SITE["earlier"] if k != LATEST["slug"]]
-    keys = [k for k in keys if k != skip and (k in ext or k in FILM_BY)][:most]
-    return "".join(external_card(ext[k], R) if k in ext else film_card(FILM_BY[k], R) for k in keys)
+    """The other featured films (not the leading one, nor `skip`), in ranking order."""
+    return "".join(film_card(f, R) for f in [f for f in FILMS if f is not LATEST and f["slug"] != skip][:most])
+
+
+def earlier_heading() -> str:
+    """"Earlier films" while the others are all older than the leading film; otherwise "More films"."""
+    older = all((f.get("published") or "") <= (LATEST.get("published") or "") for f in FILMS)
+    return SITE["earlier_heading"] if older else "More films"
+
+
+def new_label(new: str, other: str) -> str:
+    return new if NEWEST else other
 
 
 def earlier_intro() -> str:
@@ -340,11 +358,11 @@ def build_home() -> None:
     f = LATEST
     h, c = SITE["hero"], SITE["closing"]
     page = f"{R}documentaries/{f['slug']}/"
-    cta = "Watch the new film" if f.get("youtube_id") else "Discover the new film"
+    cta = new_label("Watch the new film", "Watch the film") if f.get("youtube_id") else "Discover the new film"
     ages = "".join(f"""<article class="age{' age-right' if a.get('side') == 'right' else ''}">{wide_img(R, a['image'], a['alt'])}
 <div class="wrap"><div class="age-text"><h3 class="card-title">{esc(a['year'])}</h3><hr class="title-rule"><p class="card-sub">{esc(a['level'])}</p><p>{esc(a['text'])}</p></div></div></article>""" for a in SITE["ages"])
-    big = FILM_BY[SITE["flagship"]]                        # the film these scenes come from, named once a newer film leads the page
-    ages_from = "" if f is big else f'<p><a class="link-more" href="{R}documentaries/{big["slug"]}/">From “{esc(big["title"])}” &rarr;</a></p>'
+    big = FILM_BY.get(SITE["flagship"])                    # the film these scenes come from, named while it is featured but not leading
+    ages_from = "" if big is None or f is big else f'<p><a class="link-more" href="{R}documentaries/{big["slug"]}/">From “{esc(big["title"])}” &rarr;</a></p>'
     questions = "".join(f"""<figure class="question reveal">{img_tag(R, q['image'], q['alt'], '(max-width:760px) 100vw, 50vw')}
 <figcaption><span>{esc(q['k'])}</span><p>{esc(q['q'])}</p></figcaption></figure>""" for q in SITE["frontiers"])
     body = f"""
@@ -361,7 +379,7 @@ def build_home() -> None:
   <div class="wrap feature">
     <a class="feature-media" href="{page}" aria-label="{esc(f['title'])}">{poster(f, R)}</a>
     <div>
-      <p class="card-sub">The new film</p>
+      <p class="card-sub">{new_label("The new film", "Featured film")}</p>
       <h2 id="new-film">{esc(f['title'])}</h2>
       {f"<p>{esc(f['premise'])}</p>" if f['premise'] else ""}
       <div class="cta-row"><a class="btn btn-line" href="{page}">Enter the film {ARROW}</a></div>
@@ -383,8 +401,8 @@ def build_home() -> None:
 
 <section class="block" aria-labelledby="earlier">
   <div class="wrap">
-    <div class="sec-head"><div><h2 id="earlier">{esc(SITE['earlier_heading'])}</h2>{earlier_intro()}</div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
-    <div class="grid g4">{earlier_cards(R, most=4)}</div>
+    <div class="sec-head"><div><h2 id="earlier">{esc(earlier_heading())}</h2>{earlier_intro()}</div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
+    <div class="grid {"g4" if len(FILMS) > 3 else "g2 films-2"}">{earlier_cards(R, most=4)}</div>
   </div>
 </section>
 
@@ -529,7 +547,7 @@ def build_film(f: dict) -> None:
 {credit_block}
 <section class="block"><div class="wrap">
   {f'<div class="sec-head"><div><span class="kicker idx">Go deeper</span><h2>Encyclopedia entries from this film.</h2></div><a class="link-more" href="{R}encyclopedia/">All entries &rarr;</a></div><div class="grid g3" style="margin-bottom:80px">{related_art}</div>' if related_art else ''}
-  <div class="sec-head"><div><h2>{'Earlier films' if f is LATEST else 'More films'}</h2></div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
+  <div class="sec-head"><div><h2>{earlier_heading() if f is LATEST else 'More films'}</h2></div><a class="link-more" href="{R}documentaries/">All films &rarr;</a></div>
   <div class="grid {'g4' if f is LATEST else 'g3'}">{earlier_cards(R, f['slug'], 4) if f is LATEST else film_card(LATEST, R) + earlier_cards(R, f['slug'], 2)}</div>
 </div></section>"""
     jsonld = [crumbs_ld(items)]
@@ -544,7 +562,7 @@ def build_film(f: dict) -> None:
                          for i, c in enumerate(f["chapters"])]})
     og = f"{BASE}/static/img/{f['og_image']}" if f.get("og_image") else f"{BASE}/static/img/brand/logo-512.png"
     layout(path, f["title"], (f["premise"] + " " + f["summary"]).strip() or f["title"], body, og_image=og,
-           jsonld=jsonld, og_type="video.other" if yt else "article", priority="0.9", listed=is_listed(f))
+           jsonld=jsonld, og_type="video.other" if yt else "article", priority="0.9" if f in FILMS else "0.6", listed=is_listed(f))
 
 
 def build_films_index() -> None:
@@ -557,11 +575,11 @@ def build_films_index() -> None:
 <p class="lede">Each film takes one immense question and follows it as far as imagination and physics will carry it.</p></div></section>
 <section class="block"><div class="wrap feature">
 <a class="feature-media" href="{page}" aria-label="{esc(f['title'])}">{poster(f, R, eager=True)}</a>
-<div><p class="card-sub">The new film</p><h2>{esc(f['title'])}</h2>{''.join(f"<p>{esc(x)}</p>" for x in ([f['premise'], f['summary']] if f.get('from_video') else [f['summary'], f['description'][-1]]) if x)}
+<div><p class="card-sub">{new_label("The new film", "Featured film")}</p><h2>{esc(f['title'])}</h2>{''.join(f"<p>{esc(x)}</p>" for x in ([f['premise'], f['summary']] if f.get('from_video') else [f['summary'], f['description'][-1]]) if x)}
 <div class="cta-row"><a class="btn btn-gold" href="{page}">Enter the film {ARROW}</a></div></div>
 </div></section>
 <section class="block"><div class="wrap">
-<div class="sec-head"><div><h2>{esc(SITE['earlier_heading'])}</h2>{earlier_intro()}</div><a class="link-more" href="{SITE['youtube_url']}" rel="noopener">YouTube channel &rarr;</a></div>
+<div class="sec-head"><div><h2>{esc(earlier_heading())}</h2>{earlier_intro()}</div><a class="link-more" href="{SITE['youtube_url']}" rel="noopener">YouTube channel &rarr;</a></div>
 <div class="grid g2 films-2">{earlier_cards(R)}</div>
 </div></section>"""
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
