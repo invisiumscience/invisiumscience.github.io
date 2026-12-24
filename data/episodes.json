@@ -2,6 +2,57 @@
   "_about": "Shared brand-sites contract (brand_sites.py apply updates status, youtube_id, published_at and chapters). Editorial content lives in content/films/<slug>.json.",
   "episodes": [
     {
+      "slug": "whats-beyond-the-edge-of-the-universe",
+      "title": "What's Beyond the Edge of the Universe?",
+      "description": [
+        "Everything anyone has ever seen lies inside one enormous sphere, with the Earth at its center. Tonight, we fly out of it.",
+        "The first half of the journey follows what has been measured: past Voyager, past Orion coming apart, past the black hole in M87, to the farthest light there is. After that, nobody knows. So we imagine it.",
+        "Would you recognize the way home?"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "The Earth tonight"
+        },
+        {
+          "t": "0:25",
+          "title": "Beyond the observable universe"
+        },
+        {
+          "t": "0:36",
+          "title": "Leaving home"
+        },
+        {
+          "t": "2:16",
+          "title": "The last familiar sky"
+        },
+        {
+          "t": "4:39",
+          "title": "The line of no return"
+        },
+        {
+          "t": "6:15",
+          "title": "The edge"
+        },
+        {
+          "t": "7:48",
+          "title": "Beyond"
+        },
+        {
+          "t": "10:27",
+          "title": "The other universes"
+        },
+        {
+          "t": "12:43",
+          "title": "The way back"
+        }
+      ],
+      "youtube_id": "Kkqpe4gZ2Ag",
+      "published_at": "2026-12-23",
+      "auto": true,
+      "status": "published"
+    },
+    {
       "slug": "what-if-we-could-actually-time-travel",
       "title": "What If We Could ACTUALLY Time Travel?",
       "description": [
