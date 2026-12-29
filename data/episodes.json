@@ -2,6 +2,69 @@
   "_about": "Shared brand-sites contract (brand_sites.py apply updates status, youtube_id, published_at and chapters). Editorial content lives in content/films/<slug>.json.",
   "episodes": [
     {
+      "slug": "earths-lifespan-modeled-on-a-single-day",
+      "title": "Earth’s Lifespan Modeled on a Single Day",
+      "description": [
+        "Take the whole life of the Earth, from its birth to the last days of the Sun, and fit it into a single day. Midnight to midnight.",
+        "Every hour is about five hundred million years. All of written history is over in a fraction of a second. And somewhere in that day, there is us.",
+        "What time do you think it is right now?"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "One day"
+        },
+        {
+          "t": "0:48",
+          "title": "12:00 AM: Earth is born"
+        },
+        {
+          "t": "2:33",
+          "title": "7:50 AM: The first animals"
+        },
+        {
+          "t": "3:44",
+          "title": "8:58 AM: Now"
+        },
+        {
+          "t": "4:57",
+          "title": "10:15 AM: The last perfect eclipse"
+        },
+        {
+          "t": "6:16",
+          "title": "Noon: Green poles"
+        },
+        {
+          "t": "7:52",
+          "title": "1:00 PM: The sea begins to leave"
+        },
+        {
+          "t": "9:05",
+          "title": "2:30 PM: The last pool"
+        },
+        {
+          "t": "10:35",
+          "title": "3:00 PM: Nobody is there"
+        },
+        {
+          "t": "11:59",
+          "title": "7:40 PM: The Sun grows"
+        },
+        {
+          "t": "12:50",
+          "title": "Midnight: The giant Sun"
+        },
+        {
+          "t": "13:53",
+          "title": "8:58 AM: Back to this morning"
+        }
+      ],
+      "youtube_id": "TXDusn7M6LI",
+      "published_at": "2026-12-29",
+      "auto": true,
+      "status": "published"
+    },
+    {
       "slug": "what-lies-at-the-deepest-hidden-depths-of-the-ocean",
       "title": "What Lies at the Deepest, Hidden Depths of the Ocean?",
       "description": [
