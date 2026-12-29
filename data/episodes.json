@@ -2,6 +2,57 @@
   "_about": "Shared brand-sites contract (brand_sites.py apply updates status, youtube_id, published_at and chapters). Editorial content lives in content/films/<slug>.json.",
   "episodes": [
     {
+      "slug": "what-lies-at-the-deepest-hidden-depths-of-the-ocean",
+      "title": "What Lies at the Deepest, Hidden Depths of the Ocean?",
+      "description": [
+        "We've seen less than a thousandth of one percent of the deep ocean floor. Tonight we sink almost eleven kilometers, from the last daylight to the bottom of the Mariana Trench.",
+        "On the way there are animals that hide in light, a lake with its own shore on the floor of the sea, water hot enough to melt lead, and a creature that nobody has been able to name. The journey follows real science down to the floor. Past it, we imagine what could be living in the places no one has seen.",
+        "What else is down there?"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "The unseen floor"
+        },
+        {
+          "t": "0:18",
+          "title": "The Blue"
+        },
+        {
+          "t": "0:43",
+          "title": "The Twilight"
+        },
+        {
+          "t": "3:32",
+          "title": "The Midnight"
+        },
+        {
+          "t": "5:24",
+          "title": "The Drowned Country"
+        },
+        {
+          "t": "7:27",
+          "title": "The Trench"
+        },
+        {
+          "t": "9:20",
+          "title": "The Floor"
+        },
+        {
+          "t": "10:33",
+          "title": "The Hidden Depth"
+        },
+        {
+          "t": "13:53",
+          "title": "The Ascent"
+        }
+      ],
+      "youtube_id": "1EvVi_bsQxM",
+      "published_at": "2026-12-28",
+      "auto": true,
+      "status": "published"
+    },
+    {
       "slug": "whats-beyond-the-edge-of-the-universe",
       "title": "What's Beyond the Edge of the Universe?",
       "description": [
