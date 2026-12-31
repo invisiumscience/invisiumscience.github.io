@@ -240,7 +240,7 @@ def layout(path: str, title: str, desc: str, body: str, *, og_image: str | None 
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{R}static/img/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="{R}static/img/brand/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="{R}static/img/brand/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="{R}static/img/brand/apple-touch-icon.png">
 <link rel="preload" href="{R}static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -719,6 +719,7 @@ def write_meta() -> None:
     urls = "".join(f"<url><loc>{u}</loc><priority>{p}</priority></url>" for u, p in SITEMAP)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8", newline="\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8", newline="\n")
+    shutil.copyfile(STATIC / "favicon.ico", OUT / "favicon.ico")   # the standard address, for services that look there first
     (OUT / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
 
 
