@@ -2,6 +2,65 @@
   "_about": "Shared brand-sites contract (brand_sites.py apply updates status, youtube_id, published_at and chapters). Editorial content lives in content/films/<slug>.json.",
   "episodes": [
     {
+      "slug": "what-if-humans-started-out-with-unlimited-intelligence",
+      "title": "What If Humans Started Out With Unlimited Intelligence?",
+      "description": [
+        "Imagine an alternate reality where 12,000 years ago, a child was born with a mutation that puts no limit on what she can figure out, and every descendant she ever has will inherit it.",
+        "One small valley becomes a planet, then a star, then a galaxy. From the first sharpened stone, we follow them up the ladder of civilizations, past aging and past the body, to a place where the word \"human\" no longer quite fits.",
+        "If intelligence had no upper limit, where would it stop?"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "One mutation"
+        },
+        {
+          "t": "1:40",
+          "title": "The first generations"
+        },
+        {
+          "t": "6:55",
+          "title": "Generation 15"
+        },
+        {
+          "t": "8:15",
+          "title": "Type I: The Planet"
+        },
+        {
+          "t": "9:37",
+          "title": "Immortality"
+        },
+        {
+          "t": "13:25",
+          "title": "Type II: The Star"
+        },
+        {
+          "t": "17:45",
+          "title": "Type III: The Galaxy"
+        },
+        {
+          "t": "20:51",
+          "title": "Type IV: The Universe"
+        },
+        {
+          "t": "23:04",
+          "title": "Type V: Other Universes"
+        },
+        {
+          "t": "25:24",
+          "title": "Type VI: The Maker"
+        },
+        {
+          "t": "27:29",
+          "title": "Type VII: Reality"
+        }
+      ],
+      "youtube_id": "ZSx7Eq6sOaI",
+      "published_at": "2027-01-01",
+      "auto": true,
+      "status": "published"
+    },
+    {
       "slug": "earths-lifespan-modeled-on-a-single-day",
       "title": "Earth’s Lifespan Modeled on a Single Day",
       "description": [
